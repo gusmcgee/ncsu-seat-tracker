@@ -1,0 +1,66 @@
+[
+  {
+    "course": "CSC 230-601",
+    "timeStamp": 1749577488.6590679,
+    "status": "Open",
+    "openSeats": "31",
+    "totalSeats": "35",
+    "waitListSeats": ""
+  },
+  {
+    "course": "CSC 230-601",
+    "timeStamp": 1749577961.9409962,
+    "status": "Open",
+    "openSeats": "31",
+    "totalSeats": "35",
+    "waitListSeats": ""
+  },
+  {
+    "course": "CSC 230-601",
+    "timeStamp": 1749577968.226505,
+    "status": "Open",
+    "openSeats": "31",
+    "totalSeats": "35",
+    "waitListSeats": ""
+  },
+  {
+    "course": "CSC 230-601",
+    "timeStamp": 1749578104.3235998,
+    "status": "Open",
+    "openSeats": "31",
+    "totalSeats": "35",
+    "waitListSeats": ""
+  },
+  {
+    "course": "CSC 230-601",
+    "timeStamp": 1749578111.310345,
+    "status": "Open",
+    "openSeats": "31",
+    "totalSeats": "35",
+    "waitListSeats": ""
+  },
+  {
+    "course": "CSC 230-601",
+    "timeStamp": 1749578119.1154618,
+    "status": "Open",
+    "openSeats": "31",
+    "totalSeats": "35",
+    "waitListSeats": ""
+  },
+  {
+    "course": "CSC 230-601",
+    "timeStamp": 1749578125.6436741,
+    "status": "Open",
+    "openSeats": "31",
+    "totalSeats": "35",
+    "waitListSeats": ""
+  },
+  {
+    "course": "CSC 316-001",
+    "timeStamp": 1749578290.645928,
+    "status": "Waitlist",
+    "openSeats": "0",
+    "totalSeats": "85",
+    "waitListSeats": "7"
+  }
+]

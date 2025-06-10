@@ -6,6 +6,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException
 from course import Course
 from status import Status
+import re
 
 
 class Checker:
@@ -35,28 +36,26 @@ class Checker:
 
         element = self._driver.find_element(By.XPATH, rows_x_path)
 
+        # Ex. raw_seat_info format: "Waitlist \n open/tot (waitlist seats)"
         raw_seat_info = element.text
 
-        # Waitlist raw_seat_info format is "Waitlist \n open/tot (waiting)". Some ugly parsing must be done
-        seat_info_list = raw_seat_info.split("\n")
-        open_seats_and_wait_list = seat_info_list[1].split()
-        del seat_info_list[1]
-        seat_info_list.extend(open_seats_and_wait_list)
+        seat_info_list = re.split(r'[\n /]+', raw_seat_info)
 
-        if len(seat_info_list) == 3:
-            seat_info_list[2] = seat_info_list[2][1:-1]
-        elif len(seat_info_list) == 2:
+        if len(seat_info_list) == 4:
+            seat_info_list[3] = seat_info_list[3][1:-1]
+        elif len(seat_info_list) == 3:
             seat_info_list.append("")
         else:
             raise ValueError(
                 f"The format of the course availablity for {str(self.course)} is unrecognized."
             )
 
-        state = seat_info_list[0]
+        status = seat_info_list[0]
         open_seats = seat_info_list[1]
-        seats_on_waitlist = seat_info_list[2]
+        total_seats = seat_info_list[2]
+        waitlist_seats = seat_info_list[3]
 
-        course_status = Status(state, open_seats, seats_on_waitlist)
+        course_status = Status(self.course, status, open_seats, total_seats, waitlist_seats)
 
         return course_status
 
@@ -74,6 +73,13 @@ class Checker:
 
     def check_status(self) -> Status:
         self._driver.get("https://webappprd.acs.ncsu.edu/php/coursecat/index.php")
+
+        # Input course term
+        term_field = WebDriverWait(self._driver, 10).until(
+            EC.visibility_of_element_located((By.ID, "strm"))
+        )
+        term_field.send_keys(self.course.term)
+
 
         # Input course code
         name_field = WebDriverWait(self._driver, 10).until(
