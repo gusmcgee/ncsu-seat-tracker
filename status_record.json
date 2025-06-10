@@ -62,5 +62,77 @@
     "openSeats": "0",
     "totalSeats": "85",
     "waitListSeats": "7"
+  },
+  {
+    "course": "CSC 316-001",
+    "timeStamp": 1749583454.493442,
+    "status": "Waitlist",
+    "openSeats": "0",
+    "totalSeats": "85",
+    "waitListSeats": "7"
+  },
+  {
+    "course": "CSC 316-001",
+    "timeStamp": 1749583906.8957498,
+    "status": "Waitlist",
+    "openSeats": 0,
+    "totalSeats": 85,
+    "waitListSeats": 7
+  },
+  {
+    "course": "CSC 316-001",
+    "status": "Waitlist",
+    "timeStamp": 1749583937.3709528,
+    "openSeats": 0,
+    "totalSeats": 85,
+    "waitListSeats": 7
+  },
+  {
+    "course": "CSC 216-001",
+    "status": "Closed",
+    "timeStamp": 1749584000.343544,
+    "openSeats": 0,
+    "totalSeats": 100,
+    "waitListSeats": null
+  },
+  {
+    "course": "CSC 216-002",
+    "status": "Open",
+    "timeStamp": 1749584022.918273,
+    "openSeats": 46,
+    "totalSeats": 85,
+    "waitListSeats": null
+  },
+  {
+    "course": "CSC 216-002",
+    "status": "Open",
+    "timeStamp": 1749584971.702976,
+    "openSeats": 46,
+    "totalSeats": 85,
+    "waitListSeats": null
+  },
+  {
+    "course": "CSC 216-002",
+    "status": "Open",
+    "timeStamp": 1749585185.268298,
+    "openSeats": 46,
+    "totalSeats": 85,
+    "waitListSeats": null
+  },
+  {
+    "course": "CSC 216-002",
+    "status": "Open",
+    "timeStamp": 1749585417.454446,
+    "openSeats": 46,
+    "totalSeats": 85,
+    "waitListSeats": null
+  },
+  {
+    "course": "CSC 216-002",
+    "status": "Open",
+    "timeStamp": 1749585446.978799,
+    "openSeats": 46,
+    "totalSeats": 85,
+    "waitListSeats": null
   }
 ]

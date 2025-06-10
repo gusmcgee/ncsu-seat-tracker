@@ -4,8 +4,16 @@ import time
 import json
 import os
 
+
 class Status:
-    def __init__(self, course: Course, status: str, open_seats: str, total_seats: str, waitlist_seats: str):
+    def __init__(
+        self,
+        course: Course,
+        status: str,
+        open_seats: str,
+        total_seats: str,
+        waitlist_seats: str,
+    ):
         self.course = course
         self.status = status
         self.open_seats = open_seats
@@ -13,18 +21,16 @@ class Status:
         self.waitlist_seats = waitlist_seats
         self.time_stamp = time.time()
 
-
     def save_status(self, path: str) -> bool:
 
         try:
             path_obj = Path(path)
             path_obj.touch()
 
-
             if os.path.getsize(path) == 0:
                 record = []
             else:
-                with open(path, 'r') as f:
+                with open(path, "r") as f:
                     record = json.load(f)
 
             record.append(self.status_dictionary())
@@ -33,19 +39,18 @@ class Status:
                 json.dump(record, f, indent=2)
 
             return True
-        
-        except Exception as e:
-            print(e)
+
+        except Exception:
             return False
-    
+
     def status_dictionary(self) -> dict:
         return {
-            "course"        : str(self.course),
-            "timeStamp"     : self.time_stamp,
-            "status"        : self.status,
-            "openSeats"     : self.open_seats,
-            "totalSeats"    : self.total_seats,
-            "waitListSeats" : self.waitlist_seats
+            "course": str(self.course),
+            "status": self.status,
+            "timeStamp": self.time_stamp,
+            "openSeats": int(self.open_seats),
+            "totalSeats": int(self.total_seats),
+            "waitListSeats": int(self.waitlist_seats) if self.waitlist_seats else None,
         }
 
     def __str__(self):

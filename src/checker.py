@@ -39,7 +39,7 @@ class Checker:
         # Ex. raw_seat_info format: "Waitlist \n open/tot (waitlist seats)"
         raw_seat_info = element.text
 
-        seat_info_list = re.split(r'[\n /]+', raw_seat_info)
+        seat_info_list = re.split(r"[\n /]+", raw_seat_info)
 
         if len(seat_info_list) == 4:
             seat_info_list[3] = seat_info_list[3][1:-1]
@@ -55,7 +55,9 @@ class Checker:
         total_seats = seat_info_list[2]
         waitlist_seats = seat_info_list[3]
 
-        course_status = Status(self.course, status, open_seats, total_seats, waitlist_seats)
+        course_status = Status(
+            self.course, status, open_seats, total_seats, waitlist_seats
+        )
 
         return course_status
 
@@ -76,20 +78,19 @@ class Checker:
 
         # Input course term
         term_field = WebDriverWait(self._driver, 10).until(
-            EC.visibility_of_element_located((By.ID, "strm"))
+            EC.presence_of_element_located((By.ID, "strm"))
         )
         term_field.send_keys(self.course.term)
 
-
         # Input course code
         name_field = WebDriverWait(self._driver, 10).until(
-            EC.visibility_of_element_located((By.ID, "auto-subject"))
+            EC.presence_of_element_located((By.ID, "auto-subject"))
         )
         name_field.send_keys(self.course.subject_code)
 
         # Input course number
         number_field = WebDriverWait(self._driver, 10).until(
-            EC.visibility_of_element_located((By.ID, "course-number"))
+            EC.presence_of_element_located((By.ID, "course-number"))
         )
         number_field.send_keys(str(self.course.number), Keys.RETURN)
 
