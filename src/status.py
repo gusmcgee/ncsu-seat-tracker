@@ -1,59 +1,80 @@
-from pathlib import Path
 from course import Course
 import time
-import json
-import os
 
 
 class Status:
+    """
+    Represents the enrollment status of a course at a specific point in time.
+
+    This class encapsulates all relevant enrollment information for a course,
+    including its open/closed/waitlist status, number of available seats, total capacity, 
+    waitlist seats, and a timestamp of when the status was created.
+
+    Attributes:
+        course (Course): The course this status pertains to.
+        status (str): The enrollment status ("Open", "Closed", "Waitlisted").
+        open_seats (int): The number of available seats.
+        total_seats (int): The total capacity of the course.
+        waitlist_seats (int | None): The number of waitlist positions, or None if no waitlist.
+        time_stamp (float): Unix timestamp when this status was recorded.
+    """
+
     def __init__(
         self,
         course: Course,
         status: str,
-        open_seats: str,
-        total_seats: str,
-        waitlist_seats: str,
+        open_seats: int,
+        total_seats: int,
+        waitlist_seats: int | None,
     ):
+        """
+        Creates a status object with enrollment information and records the current timestamp.
+
+        Args:
+            course (Course): The course this status pertains to.
+            status (str): The enrollment status ("Open", "Closed", "Waitlisted").
+            open_seats (str): The number of available seats as a string.
+            total_seats (str): The total capacity of the course as a string.
+            waitlist_seats (str): The number of waitlist positions, or empty string if no waitlist.
+        """
+        self.time_stamp = time.time()
         self.course = course
         self.status = status
         self.open_seats = open_seats
         self.total_seats = total_seats
         self.waitlist_seats = waitlist_seats
-        self.time_stamp = time.time()
 
-    def save_status(self, path: str) -> bool:
+    def get_status_dict(self) -> dict:
+        """
+        Convert the status information to a dictionary format.
 
-        try:
-            path_obj = Path(path)
-            path_obj.touch()
-
-            if os.path.getsize(path) == 0:
-                record = []
-            else:
-                with open(path, "r") as f:
-                    record = json.load(f)
-
-            record.append(self.status_dictionary())
-
-            with open(path, "w") as f:
-                json.dump(record, f, indent=2)
-
-            return True
-
-        except Exception:
-            return False
-
-    def status_dictionary(self) -> dict:
+        Returns:
+            dict: A dictionary containing the status information with the following keys:
+                - "status": The enrollment status ("Open", "Closed", "Waitlist").
+                - "timeStamp": Unix timestamp when this status was recorded.
+                - "openSeats": Number of available seats.
+                - "totalSeats": Total capacity of the course.
+                - "waitListSeats": Number of waitlist positions, or None if no waitlist.
+        """
         return {
-            "course": str(self.course),
             "status": self.status,
             "timeStamp": self.time_stamp,
-            "openSeats": int(self.open_seats),
-            "totalSeats": int(self.total_seats),
-            "waitListSeats": int(self.waitlist_seats) if self.waitlist_seats else None,
+            "openSeats": self.open_seats,
+            "totalSeats": self.total_seats,
+            "waitListSeats": self.waitlist_seats if self.waitlist_seats else None,
         }
 
     def __str__(self):
+        """
+        Creates a formatted string containing the enrollment status,
+        number of open seats, total seats, and waitlist information
+        (if applicable).
+
+        Returns:
+            str: A formatted string representation of the status,
+                 (e.g.: "Status: Waitlist | Open Seats: 0 | Total Seats: 30 | Waitlist: 2",
+                 "Status: Open | Open Seats: 5 | Total Seats: 30"
+        """
         return_value = f"Status: {self.status} | Open Seats: {self.open_seats} | Total Seats: {self.total_seats}"
 
         if self.waitlist_seats:

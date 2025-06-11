@@ -1,7 +1,8 @@
 from course import Course
-from checker import Checker
 from twilio.rest import Client
 import os
+
+from record_keeper import RecordKeeper
 
 
 def text(number: str, message_body: str):
@@ -12,25 +13,32 @@ def text(number: str, message_body: str):
     message = client.messages.create(
         from_=os.getenv("TWILIO_PHONE_NUMBER"), body=message_body, to=number
     )
-    return message
+    return message.sid
 
 
 def main():
-    csc216 = Course("CSC", "216", "002", "")
+    courses = []
+    courses.append(Course("CSC", "216", "001", "2025 Fall Term"))
+    courses.append(Course("CSC", "216", "002", "2025 Fall Term"))
+    courses.append(Course("PSE", "493", "001", "2025 Fall Term"))
+    courses.append(Course("BUS", "225", "602", "2025 Fall Term"))
+    courses.append(Course("BUS", "320", "601", "2025 Fall Term"))
+    courses.append(Course("BUS", "340", "303", "2025 Fall Term"))
+    courses.append(Course("BUS", "340", "304", "2025 Fall Term"))
+    courses.append(Course("BUS", "340", "306", "2025 Fall Term"))
 
-    with Checker(csc216) as checker_216:
+    record_keeper = RecordKeeper(courses, "status_record.json")
 
-        if checker_216.is_functional():
-            status = checker_216.check_status()
-            print(status.course)
-            print(status)
-            if status.save_status("status_record.json"):
-                message = text("+13365828320", f"{status.course}: {status}")
-                print(message.sid)
-            else:
-                print("Could not update record")
-        else:
-            print("Course doesn't exist")
+    status_changes = record_keeper.check_and_save_statuses()
+
+    if status_changes:
+        for change in status_changes:
+            for status in change:
+                print(status)
+            print("-----------------------------")
+
+    else:
+        print("No status has changed")
 
 
 if __name__ == "__main__":
