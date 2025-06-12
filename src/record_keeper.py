@@ -22,19 +22,22 @@ class RecordKeeper:
         courses (list[Course]): List of Course objects to monitor.
         record_path (str): Path to the JSON file where status records are stored.
         probe (Probe): Probe instance used to fetch current course statuses.
+        pause_between (float): A time in seconds to pause between probing each course.
     """
 
-    def __init__(self, courses: list[Course], record_path: str):
+    def __init__(self, courses: list[Course], record_path: str, pause_between: float=0):
         """
         Initialize the RecordKeeper with courses to monitor, a record file path, and a probe used to check courses.
 
         Args:
             courses (list[Course]): List of Course objects to monitor for status changes.
             record_path (str): Path to the JSON file where status records will be stored.
+            pause_between (float, optional): A time in seconds to pause between probing each course.
         """
         self.courses = courses
         self.record_path = record_path
-        self.probe = Probe(courses)
+        self.pause_between = pause_between
+        self.probe = Probe(courses, self.pause_between)
 
     def get_current_statuses(self) -> list[Status]:
         """
@@ -121,6 +124,7 @@ class RecordKeeper:
     def check_and_save_statuses(self) -> list[tuple[Course, DataDict, DataDict]]:
         """
         Checks for status changes in the record file, updates the record, and saves it.
+        
         This method performs the following steps:
         1. Ensures the record file exists, creating it if necessary.
         2. Loads the existing record from the file, or initializes a new record if the file is empty.

@@ -4,8 +4,10 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver.chrome.options import Options
 from course import Course
 from status import Status
+import time
 import re
 
 
@@ -19,15 +21,19 @@ class Probe:
     Attributes:
         courses (list[Course]): A list of Course objects to check availability for.
         _driver (Chrome): Selenium Chrome webdriver instance (initialized in __enter__).
+        pause_between (float): A time in seconds to pause between probing each course.
     """
 
-    def __init__(self, courses: list[Course]):
+    def __init__(self, courses: list[Course], pause_between: float=0):
         """Intialize a Probe instance with a list of courses to probe.
 
         Args:
             courses (list[Course]): A list of courses to probe.
+            pause_between (float, optional): A time in seconds to pause between probing each course.
         """
+
         self.courses = courses
+        self.pause_between=pause_between
 
     def __enter__(self):
         """Initialize the Chrome webdriver when entering the context manager.
@@ -38,7 +44,9 @@ class Probe:
         Returns:
             self: The Probe instance with initialized webdriver.
         """
-        self._driver = Chrome()
+        options = Options()
+        options.add_argument("--headless")
+        self._driver = Chrome(options=options)
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):
@@ -68,6 +76,7 @@ class Probe:
 
         for course in self.courses:
             statuses.append(self.check_status(course))
+            time.sleep(self.pause_between)
 
         return statuses
 

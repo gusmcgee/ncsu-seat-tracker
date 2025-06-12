@@ -1,5 +1,9 @@
 from twilio.rest import Client
-import os 
+from typing import TypeAlias
+import os
+
+DataDict: TypeAlias = dict[str, str | int | float | None]
+
 
 class SMSTexter:
     def __init__(self):
@@ -8,7 +12,7 @@ class SMSTexter:
         self.client = Client(account_sid, auth_token)
 
     def text(self, number: str, message_body: str):
-        message = self.client.messages.create(
+        # message = self.client.messages.create(
+        self.client.messages.create(
             from_=os.getenv("TWILIO_PHONE_NUMBER"), body=message_body, to=number
         )
-        

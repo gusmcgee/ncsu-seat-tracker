@@ -26,6 +26,7 @@ class Status:
         open_seats: int,
         total_seats: int,
         waitlist_seats: int | None,
+        time_stamp: float=time.time()
     ):
         """
         Creates a status object with enrollment information and records the current timestamp.
@@ -36,13 +37,14 @@ class Status:
             open_seats (str): The number of available seats as a string.
             total_seats (str): The total capacity of the course as a string.
             waitlist_seats (str): The number of waitlist positions, or empty string if no waitlist.
+            time_stamp (float, optional): Unix timestamp when this status was recorded.
         """
-        self.time_stamp = time.time()
         self.course = course
         self.status = status
         self.open_seats = open_seats
         self.total_seats = total_seats
         self.waitlist_seats = waitlist_seats
+        self.time_stamp = time_stamp
 
     def get_status_dict(self) -> dict:
         """

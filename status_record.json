@@ -22,6 +22,20 @@
       "openSeats": 43,
       "totalSeats": 85,
       "waitListSeats": null
+    },
+    {
+      "status": "Open",
+      "timeStamp": 1749741965.231476,
+      "openSeats": 42,
+      "totalSeats": 85,
+      "waitListSeats": null
+    },
+    {
+      "status": "Open",
+      "timeStamp": 1749745790.880384,
+      "openSeats": 41,
+      "totalSeats": 85,
+      "waitListSeats": null
     }
   ],
   "PSE 493-001 | 2025 Fall Term": [
@@ -91,6 +105,47 @@
       "timeStamp": 1749671495.295904,
       "openSeats": 14,
       "totalSeats": 60,
+      "waitListSeats": null
+    }
+  ],
+  "CSC 216-601 | 2025 Fall Term": [
+    {
+      "status": "Open",
+      "timeStamp": 1749742098.243616,
+      "openSeats": 30,
+      "totalSeats": 40,
+      "waitListSeats": null
+    }
+  ],
+  "CSC 216-003 | 2025 Fall Term": [
+    {
+      "status": "Waitlist",
+      "timeStamp": 1749742170.5795,
+      "openSeats": 0,
+      "totalSeats": 125,
+      "waitListSeats": null
+    }
+  ],
+  "EA 501-601 | 2025 Fall Term": [
+    {
+      "status": "Reserved",
+      "timeStamp": 1749742564.387619,
+      "openSeats": 2,
+      "totalSeats": 25,
+      "waitListSeats": null
+    },
+    {
+      "status": "Reserved",
+      "timeStamp": 1749742609.4364831,
+      "openSeats": 4,
+      "totalSeats": 25,
+      "waitListSeats": null
+    },
+    {
+      "status": "Reserved",
+      "timeStamp": 1749745790.880384,
+      "openSeats": 5,
+      "totalSeats": 25,
       "waitListSeats": null
     }
   ]
