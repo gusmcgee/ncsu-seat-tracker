@@ -108,11 +108,13 @@ class RecordKeeper:
                     course_record_dicts[-1], new_status_dict
                 )
                 if status_has_changed:
-                    status_changes.append((status.course, course_record_dicts[-1], new_status_dict))
+                    status_changes.append(
+                        (status.course, course_record_dicts[-1], new_status_dict)
+                    )
                     course_record_dicts.append(new_status_dict)
             else:
                 course_record_dicts.append(new_status_dict)
-                status_changes.append((None, new_status_dict))
+                status_changes.append((status.course, None, new_status_dict))
 
         return record, status_changes
 
@@ -150,6 +152,3 @@ class RecordKeeper:
             # TODO: Error Handlle
 
         return status_changes
-        
-
-        

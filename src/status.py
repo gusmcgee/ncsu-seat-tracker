@@ -7,12 +7,12 @@ class Status:
     Represents the enrollment status of a course at a specific point in time.
 
     This class encapsulates all relevant enrollment information for a course,
-    including its open/closed/waitlist status, number of available seats, total capacity, 
-    waitlist seats, and a timestamp of when the status was created.
+    including its open/closed/waitlist/reserved status, number of available seats, total capacity,
+    waitlist seats (if applicable), and a timestamp of when the status was created.
 
     Attributes:
         course (Course): The course this status pertains to.
-        status (str): The enrollment status ("Open", "Closed", "Waitlisted").
+        status (str): The enrollment status ("Open", "Closed", "Waitlisted", "Reserved").
         open_seats (int): The number of available seats.
         total_seats (int): The total capacity of the course.
         waitlist_seats (int | None): The number of waitlist positions, or None if no waitlist.
@@ -32,7 +32,7 @@ class Status:
 
         Args:
             course (Course): The course this status pertains to.
-            status (str): The enrollment status ("Open", "Closed", "Waitlisted").
+            status (str): The enrollment status ("Open", "Closed", "Waitlisted", "Reserved").
             open_seats (str): The number of available seats as a string.
             total_seats (str): The total capacity of the course as a string.
             waitlist_seats (str): The number of waitlist positions, or empty string if no waitlist.
@@ -50,7 +50,7 @@ class Status:
 
         Returns:
             dict: A dictionary containing the status information with the following keys:
-                - "status": The enrollment status ("Open", "Closed", "Waitlist").
+                - "status": The enrollment status ("Open", "Closed", "Waitlist", "Reserved").
                 - "timeStamp": Unix timestamp when this status was recorded.
                 - "openSeats": Number of available seats.
                 - "totalSeats": Total capacity of the course.

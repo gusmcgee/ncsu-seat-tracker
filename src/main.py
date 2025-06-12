@@ -1,25 +1,14 @@
 from course import Course
-from twilio.rest import Client
-import os
-
 from record_keeper import RecordKeeper
 
 
-def text(number: str, message_body: str):
-    account_sid = os.getenv("TWILIO_SID")
-    auth_token = os.getenv("TWILIO_AUTH_TOKEN")
-    client = Client(account_sid, auth_token)
-
-    message = client.messages.create(
-        from_=os.getenv("TWILIO_PHONE_NUMBER"), body=message_body, to=number
-    )
-    return message.sid
 
 
 def main():
     courses = []
     courses.append(Course("CSC", "216", "001", "2025 Fall Term"))
     courses.append(Course("CSC", "216", "002", "2025 Fall Term"))
+    courses.append(Course("CSC", "236", "001", "2025 Fall Term"))
     courses.append(Course("PSE", "493", "001", "2025 Fall Term"))
     courses.append(Course("BUS", "225", "602", "2025 Fall Term"))
     courses.append(Course("BUS", "320", "601", "2025 Fall Term"))

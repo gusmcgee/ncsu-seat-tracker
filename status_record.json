@@ -49,6 +49,13 @@
       "openSeats": 0,
       "totalSeats": 140,
       "waitListSeats": 38
+    },
+    {
+      "status": "Waitlist",
+      "timeStamp": 1749670749.565253,
+      "openSeats": 0,
+      "totalSeats": 140,
+      "waitListSeats": 39
     }
   ],
   "BUS 340-303 | 2025 Fall Term": [
@@ -75,6 +82,15 @@
       "timeStamp": 1749664347.409258,
       "openSeats": 4,
       "totalSeats": 65,
+      "waitListSeats": null
+    }
+  ],
+  "CSC 236-001 | 2025 Fall Term": [
+    {
+      "status": "Reserved",
+      "timeStamp": 1749671495.295904,
+      "openSeats": 14,
+      "totalSeats": 60,
       "waitListSeats": null
     }
   ]
