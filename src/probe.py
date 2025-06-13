@@ -44,9 +44,10 @@ class Probe:
         Returns:
             self: The Probe instance with initialized webdriver.
         """
-        options = Options()
-        options.add_argument("--headless")
-        self._driver = Chrome(options=options)
+        # options = Options()
+        # options.add_argument("--headless")
+        # self._driver = Chrome(options=options)
+        self._driver = Chrome()
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):

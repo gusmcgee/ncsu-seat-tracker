@@ -36,6 +36,13 @@
       "openSeats": 41,
       "totalSeats": 85,
       "waitListSeats": null
+    },
+    {
+      "status": "Open",
+      "timeStamp": 1749779013.7233589,
+      "openSeats": 40,
+      "totalSeats": 85,
+      "waitListSeats": null
     }
   ],
   "PSE 493-001 | 2025 Fall Term": [
