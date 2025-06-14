@@ -89,6 +89,13 @@
       "openSeats": 65,
       "totalSeats": 150,
       "waitListSeats": null
+    },
+    {
+      "status": "Open",
+      "timeStamp": 1749870164.3080094,
+      "openSeats": 64,
+      "totalSeats": 150,
+      "waitListSeats": null
     }
   ],
   "BUS 320-601 | 2025 Fall Term": [

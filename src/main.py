@@ -53,7 +53,7 @@ def main():
     courses.append(Course("EA", "501", "601", "2025 Fall Term"))
 
     record_keeper = RecordKeeper(courses, "status_record.json", 0)
-
+    
     status_changes = record_keeper.check_and_save_statuses()
 
     texter = SMSTexter()

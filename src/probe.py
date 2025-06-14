@@ -47,6 +47,9 @@ class Probe:
             self: The Probe instance with initialized webdriver.
         """
         options = Options()
+        options.add_argument("--disable-extensions")
+        options.add_argument("--disable-gpu")
+        options.add_argument("--no-sandbox")
         # options.add_argument("--headless")
 
 
@@ -215,20 +218,24 @@ class Probe:
 
         # Input course term
         term_field = WebDriverWait(self._driver, 10).until(
-            EC.presence_of_element_located((By.ID, "strm"))
+            EC.visibility_of_element_located((By.ID, "strm"))
         )
         term_field.send_keys(course.term)
 
-        # Input course code
         name_field = WebDriverWait(self._driver, 10).until(
-            EC.presence_of_element_located((By.ID, "auto-subject"))
+            EC.visibility_of_element_located((By.ID, "auto-subject"))
         )
+
+        
         name_field.send_keys(course.subject_code)
+
 
         # Input course number
         number_field = WebDriverWait(self._driver, 10).until(
-            EC.presence_of_element_located((By.ID, "course-number"))
+            EC.visibility_of_element_located((By.ID, "course-number"))
         )
+
+        number_field.click()
         number_field.send_keys(str(course.number), Keys.RETURN)
 
         # Wait for "Class Search" page to load by checking for "top" button at bottom of page
