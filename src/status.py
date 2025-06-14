@@ -26,7 +26,7 @@ class Status:
         open_seats: int,
         total_seats: int,
         waitlist_seats: int | None,
-        time_stamp: float=time.time()
+        time_stamp: float = time.time(),
     ):
         """
         Creates a status object with enrollment information and records the current timestamp.
@@ -63,7 +63,11 @@ class Status:
             "timeStamp": self.time_stamp,
             "openSeats": self.open_seats,
             "totalSeats": self.total_seats,
-            "waitListSeats": self.waitlist_seats if self.waitlist_seats else None,
+            "waitListSeats": (
+                self.waitlist_seats
+                if self.waitlist_seats or self.waitlist_seats == 0
+                else None
+            ),
         }
 
     def __str__(self):
