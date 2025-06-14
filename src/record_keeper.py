@@ -136,6 +136,7 @@ class RecordKeeper:
             list[tuple[Course, DataDict, DataDict]]:
                 A list of tuples, each containing the course, previous and current data dictionaries for course whose status has changed.
         """
+        status_changes = []
         try:
             path_obj = Path(self.record_path)
             path_obj.touch()

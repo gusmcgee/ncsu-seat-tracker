@@ -1,12 +1,14 @@
-from selenium.webdriver import Chrome
+from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.options import Options
 from course import Course
 from status import Status
+import platform
 import time
 import re
 
@@ -44,11 +46,22 @@ class Probe:
         Returns:
             self: The Probe instance with initialized webdriver.
         """
-        # options = Options()
+        options = Options()
         # options.add_argument("--headless")
-        # self._driver = Chrome(options=options)
-        self._driver = Chrome()
+
+
+        # Detect the current OS
+        current_os = platform.system()
+
+        if current_os == "Linux":
+            chromedriver_path = "/usr/bin/chromedriver"  # or wherever your chromedriver is
+            service = Service(executable_path=chromedriver_path)
+            self._driver = webdriver.Chrome(service=service, options=options)
+        else:
+            self._driver = webdriver.Chrome(options=options)
+
         return self
+
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         """Clean up resources when exiting the context manager.
