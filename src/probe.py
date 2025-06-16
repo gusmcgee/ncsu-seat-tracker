@@ -26,7 +26,7 @@ class Probe:
         pause_between (float): A time in seconds to pause between probing each course.
     """
 
-    def __init__(self, courses: list[Course], pause_between: float=0):
+    def __init__(self, courses: list[Course], pause_between: float = 0):
         """Intialize a Probe instance with a list of courses to probe.
 
         Args:
@@ -35,7 +35,7 @@ class Probe:
         """
 
         self.courses = courses
-        self.pause_between=pause_between
+        self.pause_between = pause_between
 
     def __enter__(self):
         """Initialize the Chrome webdriver when entering the context manager.
@@ -52,19 +52,19 @@ class Probe:
         options.add_argument("--no-sandbox")
         # options.add_argument("--headless")
 
-
         # Detect the current OS
         current_os = platform.system()
 
         if current_os == "Linux":
-            chromedriver_path = "/usr/bin/chromedriver"  # or wherever your chromedriver is
+            chromedriver_path = (
+                "/usr/bin/chromedriver"  # or wherever your chromedriver is
+            )
             service = Service(executable_path=chromedriver_path)
             self._driver = webdriver.Chrome(service=service, options=options)
         else:
             self._driver = webdriver.Chrome(options=options)
 
         return self
-
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         """Clean up resources when exiting the context manager.
@@ -226,12 +226,11 @@ class Probe:
             EC.visibility_of_element_located((By.ID, "auto-subject"))
         )
         time.sleep(1)
-        
-        name_field.send_keys(course.subject_code)
+
+        name_field.send_keys(course.subject_code, Keys.RETURN)
 
         time.sleep(1)
 
-        
         # Input course number
         number_field = WebDriverWait(self._driver, 10).until(
             EC.visibility_of_element_located((By.ID, "course-number"))
