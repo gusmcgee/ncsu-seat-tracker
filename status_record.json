@@ -233,15 +233,8 @@
       "waitListSeats": null
     },
     {
-      "status": "Reserved",
-      "timeStamp": 1749745790.880384,
-      "openSeats": 5,
-      "totalSeats": 25,
-      "waitListSeats": null
-    },
-    {
       "status": "Open",
-      "timeStamp": 1750100090.939206,
+      "timeStamp": 1750105065.736176,
       "openSeats": 6,
       "totalSeats": 25,
       "waitListSeats": null

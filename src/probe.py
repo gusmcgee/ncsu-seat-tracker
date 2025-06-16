@@ -6,6 +6,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.options import Options
+from dotenv import load_dotenv
 from course import Course
 from status import Status
 import platform
@@ -50,7 +51,10 @@ class Probe:
         options.add_argument("--disable-extensions")
         options.add_argument("--disable-gpu")
         options.add_argument("--no-sandbox")
-        # options.add_argument("--headless")
+        options.add_argument("--headless")
+
+        # Manualy add env vars for cron job
+        load_dotenv()
 
         # Detect the current OS
         current_os = platform.system()
