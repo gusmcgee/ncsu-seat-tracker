@@ -225,11 +225,13 @@ class Probe:
         name_field = WebDriverWait(self._driver, 10).until(
             EC.visibility_of_element_located((By.ID, "auto-subject"))
         )
-
+        time.sleep(1)
         
         name_field.send_keys(course.subject_code)
 
+        time.sleep(1)
 
+        
         # Input course number
         number_field = WebDriverWait(self._driver, 10).until(
             EC.visibility_of_element_located((By.ID, "course-number"))

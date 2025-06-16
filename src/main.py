@@ -40,7 +40,6 @@ def create_message(status_changes: list[tuple[Course, DataDict, DataDict]]):
 
 def main():
     courses = []
-    courses.append(Course("CSC", "216", "001", "2025 Fall Term"))
     courses.append(Course("CSC", "216", "002", "2025 Fall Term"))
     courses.append(Course("CSC", "216", "003", "2025 Fall Term"))
     courses.append(Course("CSC", "236", "001", "2025 Fall Term"))
@@ -50,11 +49,12 @@ def main():
     courses.append(Course("BUS", "340", "303", "2025 Fall Term"))
     courses.append(Course("BUS", "340", "304", "2025 Fall Term"))
     courses.append(Course("BUS", "340", "306", "2025 Fall Term"))
-    courses.append(Course("EA", "501", "601", "2025 Fall Term"))
+    courses.append(Course("EA - Environmental Assessment", "501", "601", "2025 Fall Term"))
 
     record_keeper = RecordKeeper(courses, "status_record.json", 0)
     
     status_changes = record_keeper.check_and_save_statuses()
+    print(status_changes)
 
     texter = SMSTexter()
 
