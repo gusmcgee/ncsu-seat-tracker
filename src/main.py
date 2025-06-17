@@ -1,6 +1,7 @@
 from course import Course
 from record_keeper import RecordKeeper
 from typing import TypeAlias
+from pathlib import Path
 import os
 
 from sms_texter import SMSTexter
@@ -51,7 +52,15 @@ def main():
     # courses.append(Course("BUS", "340", "306", "2025 Fall Term"))
     courses.append(Course("EA", "501", "601", "2025 Fall Term"))
 
-    record_keeper = RecordKeeper(courses, "status_record.json", 0)
+    script_path = Path(__file__).resolve()
+
+    src_folder_path = script_path.parent
+
+    main_dir_path = src_folder_path.parent
+
+    status_record_path = str(main_dir_path / "status_record.json")
+
+    record_keeper = RecordKeeper(courses, status_record_path, 0)
 
     status_changes = record_keeper.check_and_save_statuses()
 
