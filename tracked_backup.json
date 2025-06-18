@@ -1,0 +1,62 @@
+[
+    {
+        "department": "CSC",
+        "number": "216",
+        "section": "002",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "CSC",
+        "number": "216",
+        "section": "003",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "CSC",
+        "number": "236",
+        "section": "001",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "PSE",
+        "number": "493",
+        "section": "001",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "BUS",
+        "number": "225",
+        "section": "602",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "BUS",
+        "number": "320",
+        "section": "601",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "BUS",
+        "number": "340",
+        "section": "303",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "BUS",
+        "number": "340",
+        "section": "304",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "BUS",
+        "number": "340",
+        "section": "306",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "EA",
+        "number": "501",
+        "section": "601",
+        "semester": "2025 Fall Term"
+    }
+]

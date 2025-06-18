@@ -4,9 +4,8 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.chrome.options import Options
-from dotenv import load_dotenv
 from course import Course
 from status import Status
 import platform
@@ -53,9 +52,6 @@ class Probe:
         options.add_argument("--no-sandbox")
         # options.add_argument("--headless")
 
-        # Manualy add env vars for cron job
-        load_dotenv()
-
         # Detect the current OS
         current_os = platform.system()
 
@@ -83,14 +79,14 @@ class Probe:
         """
         self._driver.quit()
 
-    def probe_courses(self):
+    def probe_courses(self) -> list[Status | None]:
         """Checks the availability status for all courses in the course list.
 
         This method iterates through all Course objects provided during initialization
         and retrieves their current enrollment status from the NC State course catalog.
 
         Returns:
-            list[Status]: A list of Status objects containing the current enrollment
+            list[Status | None]: A list of Status objects containing the current enrollment
                          information for each course.
         """
         statuses = []
@@ -167,7 +163,7 @@ class Probe:
 
         return course_status
 
-    def _get_course_status_by_section(self, course: Course) -> Status:
+    def _get_course_status_by_section(self, course: Course) -> Status | None:
         """Find and extract status information for a specific course section.
 
         This private method iterates through all rows in the course table until it finds
@@ -178,7 +174,7 @@ class Probe:
 
         Returns:
             Status: A Status object containing the parsed enrollment information for the
-                   specified course section.
+                   specified course section or None if course doesn't exist.
 
         Raises:
             ValueError: If the specified course and section cannot be found in the page.
@@ -186,16 +182,13 @@ class Probe:
         section_number = course.section
         i = 0
         while True:
-            try:
-                if self._get_section_value(course, i) == section_number:
-                    course_status = self._get_status(course, i)
-                    return course_status
-                else:
-                    i += 1
-            except NoSuchElementException as e:
-                raise ValueError(f"{str(course)} cannot be located.") from e
+            if self._get_section_value(course, i) == section_number:
+                course_status = self._get_status(course, i)
+                return course_status
+            else:
+                i += 1
 
-    def check_status(self, course: Course) -> Status:
+    def check_status(self, course: Course) -> Status | None:
         """Check the enrollment status of a specific course.
 
         This method navigates to the NC State course catalog website, searches for the
@@ -235,24 +228,29 @@ class Probe:
 
         time.sleep(1)
 
-        # Input course number
-        number_field = WebDriverWait(self._driver, 10).until(
-            EC.visibility_of_element_located((By.ID, "course-number"))
-        )
+        try: 
+            # Input course number
+            number_field = WebDriverWait(self._driver, 10).until(
+                EC.visibility_of_element_located((By.ID, "course-number"))
+            )
 
-        number_field.click()
-        number_field.send_keys(str(course.number), Keys.RETURN)
+            number_field.click()
+            number_field.send_keys(str(course.number), Keys.RETURN)
 
-        # Wait for "Class Search" page to load by checking for "top" button at bottom of page
-        WebDriverWait(self._driver, 10).until(
-            EC.visibility_of_element_located(
-                (
-                    By.XPATH,
-                    f'//*[@id="{course.subject_code}-{course.number}"]/table/tfoot/tr/td/a',
+            # Wait for "Class Search" page to load
+            WebDriverWait(self._driver, 10).until(
+                EC.visibility_of_element_located(
+                    (
+                        By.XPATH,
+                        f'//*[@id="{course.subject_code}-{course.number}"]/table/tfoot/tr/td/a',
+                    )
                 )
             )
-        )
-
-        course_status = self._get_course_status_by_section(course)
+            course_status = self._get_course_status_by_section(course)
+        except NoSuchElementException | TimeoutException:
+            course_status = None
 
         return course_status
+
+
+# IDK why

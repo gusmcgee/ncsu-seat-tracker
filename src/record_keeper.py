@@ -39,7 +39,7 @@ class RecordKeeper:
         self.pause_between = pause_between
         self.probe = Probe(courses, self.pause_between)
 
-    def get_current_statuses(self) -> list[Status]:
+    def get_current_statuses(self) -> list[Status | None]:
         """
         Retrieve current status information for all monitored courses. Uses the Probe instance to fetch the most recent status information.
 
@@ -74,7 +74,7 @@ class RecordKeeper:
 
     def _updated_record(
         self, record: defaultdict
-    ) -> tuple[dict[str, list[DataDict]], list[tuple[Course, DataDict, DataDict]]]:
+    ) -> tuple[dict[str, list[DataDict]], list[tuple[Course, DataDict, DataDict] | None]]:
         """
         Checks if the courses status information has changed. If it has the changes are added to the record and
 
@@ -99,6 +99,9 @@ class RecordKeeper:
         status_changes = []
 
         for status in updated_statuses:
+            if not status:
+                status_changes.append(None)
+                continue
             course_str = str(status.course)
             new_status_dict = status.get_status_dict()
 
@@ -121,7 +124,7 @@ class RecordKeeper:
 
         return record, status_changes
 
-    def check_and_save_statuses(self) -> list[tuple[Course, DataDict, DataDict]]:
+    def check_and_save_statuses(self) -> list[tuple[Course, DataDict, DataDict] | None]:
         """
         Checks for status changes in the record file, updates the record, and saves it.
         
@@ -137,23 +140,19 @@ class RecordKeeper:
                 A list of tuples, each containing the course, previous and current data dictionaries for course whose status has changed.
         """
         status_changes = []
-        try:
-            path_obj = Path(self.record_path)
-            path_obj.touch()
+        path_obj = Path(self.record_path)
+        path_obj.touch()
 
-            if os.path.getsize(self.record_path) == 0:
-                record = defaultdict(list)
-            else:
-                with open(self.record_path, "r") as f:
-                    record = defaultdict(list, json.load(f))
+        if os.path.getsize(self.record_path) == 0:
+            record = defaultdict(list)
+        else:
+            with open(self.record_path, "r") as f:
+                record = defaultdict(list, json.load(f))
 
-            record, status_changes = self._updated_record(record)
+        record, status_changes = self._updated_record(record)
 
-            with open(self.record_path, "w") as f:
-                json.dump(record, f, indent=2)
+        with open(self.record_path, "w") as f:
+            json.dump(record, f, indent=2)
 
-        except Exception as e:
-            print(e)
-            # TODO: Error Handlle
 
         return status_changes

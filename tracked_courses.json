@@ -1,0 +1,20 @@
+[
+    {
+        "department": "CSC",
+        "number": "216",
+        "section": "002",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "CSdC",
+        "number": "216",
+        "section": "003",
+        "semester": "2025 Fall Term"
+    },
+    {
+        "department": "CSC",
+        "number": "236",
+        "section": "001",
+        "semester": "2025 Fall Term"
+    }
+]

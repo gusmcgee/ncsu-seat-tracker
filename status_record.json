@@ -71,6 +71,13 @@
       "openSeats": 33,
       "totalSeats": 85,
       "waitListSeats": null
+    },
+    {
+      "status": "Open",
+      "timeStamp": 1750262286.9846132,
+      "openSeats": 34,
+      "totalSeats": 85,
+      "waitListSeats": null
     }
   ],
   "PSE 493-001 | 2025 Fall Term": [
@@ -110,6 +117,13 @@
       "openSeats": 61,
       "totalSeats": 150,
       "waitListSeats": null
+    },
+    {
+      "status": "Open",
+      "timeStamp": 1750262286.9846132,
+      "openSeats": 58,
+      "totalSeats": 150,
+      "waitListSeats": null
     }
   ],
   "BUS 320-601 | 2025 Fall Term": [
@@ -142,6 +156,13 @@
       "openSeats": 1,
       "totalSeats": 65,
       "waitListSeats": null
+    },
+    {
+      "status": "Closed",
+      "timeStamp": 1750262286.9846132,
+      "openSeats": 0,
+      "totalSeats": 65,
+      "waitListSeats": null
     }
   ],
   "BUS 340-304 | 2025 Fall Term": [
@@ -172,6 +193,13 @@
       "status": "Open",
       "timeStamp": 1749868365.632642,
       "openSeats": 2,
+      "totalSeats": 65,
+      "waitListSeats": null
+    },
+    {
+      "status": "Reserved",
+      "timeStamp": 1750262286.9846132,
+      "openSeats": 1,
       "totalSeats": 65,
       "waitListSeats": null
     }
@@ -234,7 +262,7 @@
     },
     {
       "status": "Open",
-      "timeStamp": 1750199640.074133,
+      "timeStamp": 1750262700.0655072,
       "openSeats": 6,
       "totalSeats": 25,
       "waitListSeats": null
