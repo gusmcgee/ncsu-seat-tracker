@@ -22,9 +22,9 @@ class Status:
     def __init__(
         self,
         course: Course,
-        status: str,
-        open_seats: int,
-        total_seats: int,
+        status: str | None,
+        open_seats: int | None,
+        total_seats: int | None,
         waitlist_seats: int | None,
         time_stamp: float = time.time(),
     ):
@@ -87,3 +87,13 @@ class Status:
             return_value += f" | Waitlist: {self.waitlist_seats}"
 
         return return_value
+
+    def __bool__(self) -> bool:
+        return any(
+            [
+                bool(self.status),
+                bool(self.open_seats),
+                bool(self.total_seats),
+                bool(self.waitlist_seats),
+            ]
+        )

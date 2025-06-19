@@ -28,29 +28,77 @@ def status_dict_to_str(status_dict: DataDict):
     )
 
     if status_dict["waitListSeats"] is not None:
-        return_value += f"Wait List: {status_dict['waitListSeats']}\n"
+        return_value += f"Waitlist: {status_dict['waitListSeats']}\n"
 
     return return_value
 
 
-def create_message(courses: list[Course], status_changes: list[tuple[Course, DataDict, DataDict] | None]):
+def construct_dif_msg(
+    course: Course, old_status_dict: DataDict, new_status_dict: DataDict
+) -> str:
+
+    old_status = old_status_dict["status"]
+    old_seats_str = f"{old_status_dict["openSeats"]}/{old_status_dict["totalSeats"]}"
+    old_wait_lists_seats = str(old_status_dict["waitListSeats"])
+
+    new_status = new_status_dict["status"]
+    new_seats_str = f"{new_status_dict["openSeats"]}/{new_status_dict["totalSeats"]}"
+    new_wait_lists_seats = new_status_dict["waitListSeats"]
+
+    msg_str = f"{str(course)} status update:"
+
+    if old_status != new_status:
+        msg_str += f"\nStatus: {old_status} → {new_status}"
+    else:
+        msg_str += f"\nStatus: {new_status}"
+
+    if old_seats_str != new_seats_str:
+        msg_str += f"\nSeats: {old_seats_str} → {new_seats_str}"
+    else:
+        msg_str += f"\nSeats: {new_seats_str}"
+
+    if (
+        old_wait_lists_seats != new_wait_lists_seats
+        and new_status == old_status == "Waitlist"
+    ):
+        msg_str += f"\nWaitlist: {old_wait_lists_seats} → {new_wait_lists_seats}"
+    if (
+        old_wait_lists_seats != new_wait_lists_seats
+        and old_status != "Waitlist"
+        and new_status == "Waitlist"
+    ):
+        msg_str += f"\nWaitlist: {new_wait_lists_seats}"
+
+    return msg_str
+
+
+def create_message(
+    courses: list[Course],
+    status_changes: list[tuple[Course, DataDict | None, DataDict | None]],
+) -> list[str]:
     messages = []
 
-    for i, status_tuple in enumerate(status_changes):
-        # Handle nonexistent course
-        if not status_tuple:
-            messages.append(f"{courses[i]} cannot be located.")
-            continue
-    
+    for status_tuple in status_changes:
+
         course = status_tuple[0]
         old_status_dict = status_tuple[1]
         new_status_dict = status_tuple[2]
 
-        if not old_status_dict:
+        # Handle nonexistent course
+        if not old_status_dict and not new_status_dict:
+            messages.append(f"{course} doesn't exist.")
+
+        # Handle disapearing course
+        elif not new_status_dict and old_status_dict:
+            messages.append(f"{course} is no longer accessible.")
+
+        # Handle new course
+        elif not old_status_dict and new_status_dict:
             status_str = status_dict_to_str(new_status_dict)
             messages.append(f"\n{str(course)} added:\n{status_str}")
-        else:
-            new_status_str = status_dict_to_str(new_status_dict)
-            messages.append(f"\n{str(course)} status update:\n{new_status_str}")
+
+        # Handle change in status values
+        elif old_status_dict and new_status_dict:
+            messages.append(construct_dif_msg(course, old_status_dict, new_status_dict))
 
     return messages

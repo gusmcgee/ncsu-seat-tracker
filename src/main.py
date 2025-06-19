@@ -1,10 +1,11 @@
 from course import create_course_list
 from record_keeper import RecordKeeper
 from pathlib import Path
-from sms_texter import SMSTexter, create_message 
+from sms_texter import SMSTexter, create_message
 from retry import retry_on_exception
 from dotenv import load_dotenv
 import os
+
 
 @retry_on_exception()
 def main():
@@ -20,6 +21,7 @@ def main():
     courses = create_course_list(tracked_courses_path)
 
     record_keeper = RecordKeeper(courses, status_record_path)
+    record_keeper.probe.webdriver_wait_time = 5
 
     status_changes = record_keeper.check_and_save_statuses()
 
@@ -35,5 +37,4 @@ if __name__ == "__main__":
         main()
     except Exception:
         raise
-        #TODO logging
-
+        # TODO logging

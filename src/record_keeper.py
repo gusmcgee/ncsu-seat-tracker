@@ -39,7 +39,7 @@ class RecordKeeper:
         self.pause_between = pause_between
         self.probe = Probe(courses, self.pause_between)
 
-    def get_current_statuses(self) -> list[Status | None]:
+    def get_current_statuses(self) -> list[Status]:
         """
         Retrieve current status information for all monitored courses. Uses the Probe instance to fetch the most recent status information.
 
@@ -74,7 +74,7 @@ class RecordKeeper:
 
     def _updated_record(
         self, record: defaultdict
-    ) -> tuple[dict[str, list[DataDict]], list[tuple[Course, DataDict, DataDict] | None]]:
+    ) -> list[tuple[Course, DataDict | None, DataDict | None]]:
         """
         Checks if the courses status information has changed. If it has the changes are added to the record and
 
@@ -99,13 +99,22 @@ class RecordKeeper:
         status_changes = []
 
         for status in updated_statuses:
-            if not status:
-                status_changes.append(None)
-                continue
             course_str = str(status.course)
-            new_status_dict = status.get_status_dict()
-
             course_record_dicts = record[course_str]
+
+            # Handle course that couldn't be found
+            if not status:
+                if course_record_dicts:
+                    status_changes.append(
+                        (status.course, course_record_dicts[-1], None)
+                    )
+                else:
+                    status_changes.append(
+                        (status.course, None, None)
+                    )
+                continue
+                
+            new_status_dict = status.get_status_dict()
 
             # Check if any element of the status has changed since last check
             # before appending updated status
@@ -121,10 +130,13 @@ class RecordKeeper:
             else:
                 course_record_dicts.append(new_status_dict)
                 status_changes.append((status.course, None, new_status_dict))
+        
+        with open(self.record_path, "w") as f:
+            json.dump(record, f, indent=2)
 
-        return record, status_changes
+        return status_changes
 
-    def check_and_save_statuses(self) -> list[tuple[Course, DataDict, DataDict] | None]:
+    def check_and_save_statuses(self) -> list[tuple[Course, DataDict | None, DataDict | None]]:
         """
         Checks for status changes in the record file, updates the record, and saves it.
         
@@ -149,10 +161,6 @@ class RecordKeeper:
             with open(self.record_path, "r") as f:
                 record = defaultdict(list, json.load(f))
 
-        record, status_changes = self._updated_record(record)
-
-        with open(self.record_path, "w") as f:
-            json.dump(record, f, indent=2)
-
+        status_changes = self._updated_record(record)
 
         return status_changes
