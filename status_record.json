@@ -1,295 +1,119 @@
 {
-  "CSC 216-001 - 2025 Fall Term": [
-    {
-      "status": "Closed",
-      "timeStamp": 1749664334.9160168,
-      "openSeats": 0,
-      "totalSeats": 100,
-      "waitListSeats": null
-    }
-  ],
-  "CSC 216-002 - 2025 Fall Term": [
-    {
-      "status": "Open",
-      "timeStamp": 1749664336.645165,
-      "openSeats": 44,
-      "totalSeats": 85,
-      "waitListSeats": null
+  "BUS 340-304, 2025 Fall Term": {
+    "course": {
+      "subjectCode": "BUS",
+      "number": "340",
+      "section": "304",
+      "term": "2025 Fall Term"
     },
-    {
-      "status": "Open",
-      "timeStamp": 1749666278.057523,
-      "openSeats": 43,
-      "totalSeats": 85,
-      "waitListSeats": null
+    "record": [
+      {
+        "status": "Open",
+        "timeStamp": 1750461224.8695319,
+        "openSeats": 1,
+        "totalSeats": 65,
+        "waitlistSeats": null
+      },
+      {
+        "status": "Reserved",
+        "timeStamp": 1750461325.228349,
+        "openSeats": 15,
+        "totalSeats": 65,
+        "waitlistSeats": null
+      },
+      {
+        "status": "Waitlist",
+        "timeStamp": 1750461380.879495,
+        "openSeats": 0,
+        "totalSeats": 65,
+        "waitlistSeats": 30
+      },
+      {
+        "status": "Reserved",
+        "timeStamp": 1750461434.1848772,
+        "openSeats": 1,
+        "totalSeats": 65,
+        "waitlistSeats": null
+      }
+    ]
+  },
+  "EAasdfasdf 501-601, 2025 Fall Term": {
+    "course": {
+      "subjectCode": "EAasdfasdf",
+      "number": "501",
+      "section": "601",
+      "term": "2025 Fall Term"
     },
-    {
-      "status": "Open",
-      "timeStamp": 1749741965.231476,
-      "openSeats": 42,
-      "totalSeats": 85,
-      "waitListSeats": null
+    "record": [
+      {
+        "status": null,
+        "timeStamp": 1750461224.8695319,
+        "openSeats": null,
+        "totalSeats": null,
+        "waitlistSeats": null
+      }
+    ]
+  },
+  "BUS 340-306, 2025 Fall Term": {
+    "course": {
+      "subjectCode": "BUS",
+      "number": "340",
+      "section": "306",
+      "term": "2025 Fall Term"
     },
-    {
-      "status": "Open",
-      "timeStamp": 1749745790.880384,
-      "openSeats": 41,
-      "totalSeats": 85,
-      "waitListSeats": null
+    "record": [
+      {
+        "status": "Reserved",
+        "timeStamp": 1750461224.8695319,
+        "openSeats": 1,
+        "totalSeats": 65,
+        "waitlistSeats": null
+      }
+    ]
+  },
+  "CSC 216-003, 2025 Fall Term": {
+    "course": {
+      "subjectCode": "CSC",
+      "number": "216",
+      "section": "003",
+      "term": "2025 Fall Term"
     },
-    {
-      "status": "Open",
-      "timeStamp": 1749779013.7233589,
-      "openSeats": 40,
-      "totalSeats": 85,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1749787842.1836128,
-      "openSeats": 39,
-      "totalSeats": 85,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1749842373.062007,
-      "openSeats": 36,
-      "totalSeats": 85,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1749868365.632642,
-      "openSeats": 35,
-      "totalSeats": 85,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1750100120.45133,
-      "openSeats": 33,
-      "totalSeats": 85,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1750262286.9846132,
-      "openSeats": 34,
-      "totalSeats": 85,
-      "waitListSeats": null
-    }
-  ],
-  "PSE 493-001 - 2025 Fall Term": [
-    {
-      "status": "Open",
-      "timeStamp": 1749664338.4595242,
-      "openSeats": 28,
-      "totalSeats": 30,
-      "waitListSeats": null
-    }
-  ],
-  "BUS 225-602 - 2025 Fall Term": [
-    {
-      "status": "Open",
-      "timeStamp": 1749664340.224276,
-      "openSeats": 66,
-      "totalSeats": 150,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1749842373.062007,
-      "openSeats": 65,
-      "totalSeats": 150,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1749870164.3080094,
-      "openSeats": 64,
-      "totalSeats": 150,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1750100120.45133,
-      "openSeats": 61,
-      "totalSeats": 150,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1750262286.9846132,
-      "openSeats": 58,
-      "totalSeats": 150,
-      "waitListSeats": null
-    }
-  ],
-  "BUS 320-601 - 2025 Fall Term": [
-    {
-      "status": "Waitlist",
-      "timeStamp": 1749664341.980431,
-      "openSeats": 0,
-      "totalSeats": 140,
-      "waitListSeats": 38
-    },
-    {
-      "status": "Waitlist",
-      "timeStamp": 1749670749.565253,
-      "openSeats": 0,
-      "totalSeats": 140,
-      "waitListSeats": 39
-    },
-    {
-      "status": "Closed",
-      "timeStamp": 1750100120.45133,
-      "openSeats": 0,
-      "totalSeats": 140,
-      "waitListSeats": null
-    }
-  ],
-  "BUS 340-303 - 2025 Fall Term": [
-    {
-      "status": "Reserved",
-      "timeStamp": 1749664343.7115798,
-      "openSeats": 1,
-      "totalSeats": 65,
-      "waitListSeats": null
-    },
-    {
-      "status": "Closed",
-      "timeStamp": 1750262286.9846132,
-      "openSeats": 0,
-      "totalSeats": 65,
-      "waitListSeats": null
-    }
-  ],
-  "BUS 340-304 - 2025 Fall Term": [
-    {
-      "status": "Reserved",
-      "timeStamp": 1749664345.5535219,
-      "openSeats": 1,
-      "totalSeats": 65,
-      "waitListSeats": null
-    }
-  ],
-  "BUS 340-306 - 2025 Fall Term": [
-    {
-      "status": "Open",
-      "timeStamp": 1749664347.409258,
-      "openSeats": 4,
-      "totalSeats": 65,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1749842373.062007,
-      "openSeats": 3,
-      "totalSeats": 65,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1749868365.632642,
-      "openSeats": 2,
-      "totalSeats": 65,
-      "waitListSeats": null
-    },
-    {
-      "status": "Reserved",
-      "timeStamp": 1750262286.9846132,
-      "openSeats": 1,
-      "totalSeats": 65,
-      "waitListSeats": null
-    }
-  ],
-  "CSC 236-001 - 2025 Fall Term": [
-    {
-      "status": "Reserved",
-      "timeStamp": 1749671495.295904,
-      "openSeats": 14,
-      "totalSeats": 60,
-      "waitListSeats": null
-    },
-    {
-      "status": "Reserved",
-      "timeStamp": 1749842373.062007,
-      "openSeats": 13,
-      "totalSeats": 60,
-      "waitListSeats": null
-    }
-  ],
-  "CSC 216-601 - 2025 Fall Term": [
-    {
-      "status": "Open",
-      "timeStamp": 1749742098.243616,
-      "openSeats": 30,
-      "totalSeats": 40,
-      "waitListSeats": null
-    }
-  ],
-  "EA 501-601 - 2025 Fall Term": [
-    {
-      "status": "Reserved",
-      "timeStamp": 1749742564.387619,
-      "openSeats": 2,
-      "totalSeats": 25,
-      "waitListSeats": null
-    },
-    {
-      "status": "Reserved",
-      "timeStamp": 1749742609.4364831,
-      "openSeats": 4,
-      "totalSeats": 25,
-      "waitListSeats": null
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1750262700.0655072,
-      "openSeats": 6,
-      "totalSeats": 25,
-      "waitListSeats": null
-    },
-    {
-      "status": "Waitlist",
-      "timeStamp": 1750352970.676234,
-      "openSeats": 0,
-      "totalSeats": 125,
-      "waitListSeats": 1
-    },
-    {
-      "status": "Open",
-      "timeStamp": 1750355506.183937,
-      "openSeats": 6,
-      "totalSeats": 25,
-      "waitListSeats": null
-    }
-  ],
-  "CSC 216-003 - 2025 Fall Term": [
-    {
-      "status": "Waitlist",
-      "timeStamp": 1750373562.9599092,
-      "openSeats": 0,
-      "totalSeats": 125,
-      "waitListSeats": 1
-    }
-  ],
-  "CSC - Computer Science 216-003 - 2025 Fall Term": [
-    {
-      "status": "Waitlist",
-      "timeStamp": 1750385968.191802,
-      "openSeats": 0,
-      "totalSeats": 125,
-      "waitListSeats": 0
-    },
-    {
-      "status": "Waitlist",
-      "timeStamp": 1750386076.779767,
-      "openSeats": 0,
-      "totalSeats": 125,
-      "waitListSeats": 1
-    }
-  ],
-  "Cd 216-003 - 2025 Fall Term": []
+    "record": [
+      {
+        "status": "Closed",
+        "timeStamp": 1750461503.738561,
+        "openSeats": 0,
+        "totalSeats": 125,
+        "waitlistSeats": null
+      },
+      {
+        "status": "Open",
+        "timeStamp": 1750461565.777088,
+        "openSeats": 5,
+        "totalSeats": 125,
+        "waitlistSeats": null
+      },
+      {
+        "status": "Closed",
+        "timeStamp": 1750461757.441937,
+        "openSeats": 0,
+        "totalSeats": 125,
+        "waitlistSeats": null
+      },
+      {
+        "status": "Waitlist",
+        "timeStamp": 1750461906.611356,
+        "openSeats": 0,
+        "totalSeats": 125,
+        "waitlistSeats": 0
+      },
+      {
+        "status": "Waitlist",
+        "timeStamp": 1750461928.5691378,
+        "openSeats": 0,
+        "totalSeats": 125,
+        "waitlistSeats": 1
+      }
+    ]
+  }
 }

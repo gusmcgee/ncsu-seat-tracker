@@ -1,5 +1,6 @@
 from course import Course
 import time
+from typing import Self
 
 
 class Status:
@@ -63,7 +64,7 @@ class Status:
             "timeStamp": self.time_stamp,
             "openSeats": self.open_seats,
             "totalSeats": self.total_seats,
-            "waitListSeats": (
+            "waitlistSeats": (
                 self.waitlist_seats
                 if self.waitlist_seats or self.waitlist_seats == 0
                 else None
@@ -81,12 +82,15 @@ class Status:
                  (e.g.: "Status: Waitlist | Open Seats: 0 | Total Seats: 30 | Waitlist: 2",
                  "Status: Open | Open Seats: 5 | Total Seats: 30"
         """
-        return_value = f"Status: {self.status} | Open Seats: {self.open_seats} | Total Seats: {self.total_seats}"
 
-        if self.waitlist_seats:
-            return_value += f" | Waitlist: {self.waitlist_seats}"
+        return_msg = (
+            f"Status: {self.status}\n" f"Seats: {self.open_seats}/{self.total_seats}\n"
+        )
 
-        return return_value
+        if self.waitlist_seats is not None:
+            return_msg += f"Waitlist: {self.waitlist_seats}\n"
+
+        return return_msg
 
     def __bool__(self) -> bool:
         return any(
@@ -95,5 +99,16 @@ class Status:
                 bool(self.open_seats),
                 bool(self.total_seats),
                 bool(self.waitlist_seats),
+            ]
+        )
+
+    def __eq__(self, other: Self) -> bool:
+        return all(
+            [
+                self.course == other.course,
+                self.open_seats == other.open_seats,
+                self.status == other.status,
+                self.total_seats == other.total_seats,
+                self.waitlist_seats == other.waitlist_seats,
             ]
         )

@@ -1,4 +1,4 @@
-from course import Course
+from course import Course, course_dict_decoder
 from pathlib import Path
 from status import Status
 from probe import Probe
@@ -53,30 +53,32 @@ class RecordKeeper:
 
         return current_status_list
 
-    def _status_has_changed(self, old_dict: dict, new_dict: dict) -> bool:
-        """
-        Compare two status dictionaries to determine if any relevant fields have changed.
+    def _extract_old_status(self, course_record_dict: defaultdict):
+        course = course_dict_decoder(course_record_dict["course"])
+        try:
+            status_dict = course_record_dict["record"][-1]
+        except IndexError:
+            return None
 
-        Compares the status, open seats, total seats, and waitlist seats
-        fields between the old and new dictionaries. Ignores the timestamp.
+        status_str = status_dict["status"]
+        open_seats = status_dict["openSeats"]
+        total_seats = status_dict["totalSeats"]
+        waitlist_seats = status_dict["waitlistSeats"]
+        time_stamp = status_dict["timeStamp"]
 
-        Args:
-            old_dict (dict): The previous status dictionary.
-            new_dict (dict): The current status dictionary.
-
-        Returns:
-            bool: True if any monitored fields have changed, False otherwise.
-        """
-        return (
-            old_dict["status"] != new_dict["status"]
-            or old_dict["openSeats"] != new_dict["openSeats"]
-            or old_dict["totalSeats"] != new_dict["totalSeats"]
-            or old_dict["waitListSeats"] != new_dict["waitListSeats"]
+        status = Status(
+            course,
+            status_str,
+            open_seats,
+            total_seats,
+            waitlist_seats,
+            time_stamp=time_stamp,
         )
+        return status
 
     def _updated_record(
         self, record: defaultdict
-    ) -> list[tuple[Course, DataDict | None, DataDict | None]]:
+    ) -> list[tuple[str, Course, Status | None, Status | None]]:
         """
         Checks if the courses status information has changed. If it has the changes are added to the record and
 
@@ -100,36 +102,44 @@ class RecordKeeper:
         updated_statuses = self.get_current_statuses()
         status_changes = []
 
-        for status in updated_statuses:
-            course_str = str(status.course)
-            course_record_dicts = record[course_str]
+        for new_status in updated_statuses:
+            course_key = str(new_status.course)
+            course_info = record[course_key]
+            course_record = course_info["record"]
+            course_dict = course_info["course"]
+            course = new_status.course
 
-            # Handle course that couldn't be found
-            if not status:
-                if course_record_dicts:
-                    status_changes.append(
-                        (status.course, course_record_dicts[-1], None)
-                    )
-                else:
-                    status_changes.append((status.course, None, None))
-                continue
+            course_record_dict = record[course_key]
 
-            new_status_dict = status.get_status_dict()
+            old_status = self._extract_old_status(course_record_dict)
 
-            # Check if any element of the status has changed since last check
-            # before appending updated status
-            if course_record_dicts:
-                status_has_changed = self._status_has_changed(
-                    course_record_dicts[-1], new_status_dict
-                )
-                if status_has_changed:
-                    status_changes.append(
-                        (status.course, course_record_dicts[-1], new_status_dict)
-                    )
-                    course_record_dicts.append(new_status_dict)
-            else:
-                course_record_dicts.append(new_status_dict)
-                status_changes.append((status.course, None, new_status_dict))
+            # Common case... course exists and has a history
+            if old_status and new_status and old_status != new_status:
+                status_changes.append(("status update", course, old_status, new_status))
+                course_record.append(new_status.get_status_dict())
+
+            # probe was successful... adding a new course or course didn't exist but now does
+            elif not old_status and new_status:
+                status_changes.append(("course added", course, None, new_status))
+                course_record.append(new_status.get_status_dict())
+
+                course_from_info = course_dict_decoder(course_dict)
+                if not course_from_info:
+                    course_dict.update(course.generate_dict())
+
+            # Course disappeared
+            elif old_status and not new_status:
+                status_changes.append(("course disappeared", course, old_status, None))
+                course_record.append(new_status.get_status_dict())
+
+            # Course has never existed but user must be notified... they added a non-existent course
+            elif old_status is None and not new_status:
+                status_changes.append(("doesn't exist", course, None, new_status))
+                course_record.append(new_status.get_status_dict())
+
+                course_from_info = course_dict_decoder(course_dict)
+                if not course_from_info:
+                    course_dict.update(course.generate_dict())
 
         with open(self.record_path, "w") as f:
             json.dump(record, f, indent=2)
@@ -138,7 +148,7 @@ class RecordKeeper:
 
     def check_and_save_statuses(
         self,
-    ) -> list[tuple[Course, DataDict | None, DataDict | None]]:
+    ) -> list[tuple[str, Course, Status | None, Status | None]]:
         """
         Checks for status changes in the record file, updates the record, and saves it.
 
@@ -157,11 +167,22 @@ class RecordKeeper:
         path_obj = Path(self.record_path)
         path_obj.touch()
 
+        def format():
+            return {
+                "course": {
+                    "subjectCode": "",
+                    "number": "",
+                    "section": "",
+                    "term": "",
+                },
+                "record": [],
+            }
+
         if os.path.getsize(self.record_path) == 0:
-            record = defaultdict(list)
+            record = defaultdict(format)
         else:
             with open(self.record_path, "r") as f:
-                record = defaultdict(list, json.load(f))
+                record = defaultdict(format, json.load(f))
 
         status_changes = self._updated_record(record)
 

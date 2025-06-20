@@ -1,6 +1,7 @@
 from twilio.rest import Client
 from typing import TypeAlias
 from course import Course
+from status import Status
 from dotenv import load_dotenv
 import os
 
@@ -21,36 +22,23 @@ class SMSTexter:
         )
 
 
-def status_dict_to_str(status_dict: DataDict):
-    return_value = (
-        f"Status: {status_dict['status']}\n"
-        f"Seats: {status_dict['openSeats']}/{status_dict['totalSeats']}\n"
-    )
+def construct_dif_msg(old_status: Status, new_status: Status) -> str:
+    course = new_status.course
 
-    if status_dict["waitListSeats"] is not None:
-        return_value += f"Waitlist: {status_dict['waitListSeats']}\n"
+    old_status_str = old_status.status
+    old_seats_str = f"{old_status.open_seats}/{old_status.total_seats}"
+    old_wait_lists_seats = str(old_status.waitlist_seats)
 
-    return return_value
-
-
-def construct_dif_msg(
-    course: Course, old_status_dict: DataDict, new_status_dict: DataDict
-) -> str:
-
-    old_status = old_status_dict["status"]
-    old_seats_str = f"{old_status_dict["openSeats"]}/{old_status_dict["totalSeats"]}"
-    old_wait_lists_seats = str(old_status_dict["waitListSeats"])
-
-    new_status = new_status_dict["status"]
-    new_seats_str = f"{new_status_dict["openSeats"]}/{new_status_dict["totalSeats"]}"
-    new_wait_lists_seats = new_status_dict["waitListSeats"]
+    new_status_str = new_status.status
+    new_seats_str = f"{new_status.open_seats}/{new_status.total_seats}"
+    new_wait_lists_seats = str(new_status.waitlist_seats)
 
     msg_str = f"Status update for {str(course)}:"
 
-    if old_status != new_status:
-        msg_str += f"\nStatus: {old_status} → {new_status}"
+    if old_status_str != new_status_str:
+        msg_str += f"\nStatus: {old_status_str} → {new_status_str}"
     else:
-        msg_str += f"\nStatus: {new_status}"
+        msg_str += f"\nStatus: {new_status_str}"
 
     if old_seats_str != new_seats_str:
         msg_str += f"\nSeats: {old_seats_str} → {new_seats_str}"
@@ -59,14 +47,10 @@ def construct_dif_msg(
 
     if (
         old_wait_lists_seats != new_wait_lists_seats
-        and new_status == old_status == "Waitlist"
+        and new_status_str == old_status_str == "Waitlist"
     ):
         msg_str += f"\nWaitlist: {old_wait_lists_seats} → {new_wait_lists_seats}"
-    if (
-        old_wait_lists_seats != new_wait_lists_seats
-        and old_status != "Waitlist"
-        and new_status == "Waitlist"
-    ):
+    elif new_status_str == "Waitlist":
         msg_str += f"\nWaitlist: {new_wait_lists_seats}"
 
     return msg_str
@@ -74,31 +58,26 @@ def construct_dif_msg(
 
 def create_message(
     courses: list[Course],
-    status_changes: list[tuple[Course, DataDict | None, DataDict | None]],
+    status_changes: list[tuple[str, Course, Status | None, Status | None]],
 ) -> list[str]:
     messages = []
 
     for status_tuple in status_changes:
 
-        course = status_tuple[0]
-        old_status_dict = status_tuple[1]
-        new_status_dict = status_tuple[2]
+        action = status_tuple[0]
+        course = status_tuple[1]
+        old_status = status_tuple[2]
+        new_status = status_tuple[3]
 
-        # Handle nonexistent course
-        if not old_status_dict and not new_status_dict:
-            messages.append(f"{course} doesn't exist.")
-
-        # Handle disapearing course
-        elif not new_status_dict and old_status_dict:
-            messages.append(f"{course} is no longer accessible.")
-
-        # Handle new course
-        elif not old_status_dict and new_status_dict:
-            status_str = status_dict_to_str(new_status_dict)
-            messages.append(f"{str(course)} added:\n{status_str}")
-
-        # Handle change in status values
-        elif old_status_dict and new_status_dict:
-            messages.append(construct_dif_msg(course, old_status_dict, new_status_dict))
+        match action:
+            case "status update":
+                if new_status and old_status:
+                    messages.append(construct_dif_msg(old_status, new_status))
+            case "course added":
+                messages.append(f"{course} added:\n{new_status}")
+            case "course disappeared":
+                messages.append(f"{course} is no longer accessible.")
+            case "doesn't exist":
+                messages.append(f"{course} doesn't exist.")
 
     return messages

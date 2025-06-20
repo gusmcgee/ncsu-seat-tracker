@@ -6,12 +6,13 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.chrome.options import Options
-from dotenv import load_dotenv
 from course import Course
 from status import Status
 import platform
 import time
 import re
+from retry import retry_on_exception
+from dotenv import load_dotenv
 
 
 class Probe:
@@ -201,7 +202,8 @@ class Probe:
             except NoSuchElementException as e:
                 raise ValueError(f"{str(course)} cannot be located.") from e
 
-    def check_status(self, course: Course) -> Status:
+    @retry_on_exception(retries=3)
+    def check_status(self, course: Course, _retries_left=0) -> Status:
         """Check the enrollment status of a specific course.
 
         This method navigates to the NC State course catalog website, searches for the
@@ -224,48 +226,51 @@ class Probe:
             TimeoutException: If page elements don't load within the expected time.
             ValueError: If the specified course and section cannot be found.
         """
-        self._driver.get("https://webappprd.acs.ncsu.edu/php/coursecat/index.php")
-
-        # Input course term
-        term_field = WebDriverWait(self._driver, self.webdriver_wait_time).until(
-            EC.visibility_of_element_located((By.ID, "strm"))
-        )
-        term_field.send_keys(course.term)
-
-        name_field = WebDriverWait(self._driver, self.webdriver_wait_time).until(
-            EC.visibility_of_element_located((By.ID, "auto-subject"))
-        )
-
-        time.sleep(1)
-
-        name_field.send_keys(course.subject_code, " ")
-        time.sleep(1)
-
-        if course.subject_code in course_codes:
-            name_field.send_keys(Keys.RETURN)
-
-        time.sleep(1)
-
-        # Input course number
-        number_field = WebDriverWait(self._driver, self.webdriver_wait_time).until(
-            EC.visibility_of_element_located((By.ID, "course-number"))
-        )
-
-        number_field.click()
-        number_field.send_keys(str(course.number), Keys.RETURN)
-
-        # Wait for "Class Search" page to load by checking for "top" button at bottom of page
-
-        time.sleep(1)
-
         try:
+            self._driver.get("https://webappprd.acs.ncsu.edu/php/coursecat/index.php")
+
+            # Input course term
+            term_field = WebDriverWait(self._driver, self.webdriver_wait_time).until(
+                EC.visibility_of_element_located((By.ID, "strm"))
+            )
+            term_field.send_keys(course.term)
+
+            name_field = WebDriverWait(self._driver, self.webdriver_wait_time).until(
+                EC.visibility_of_element_located((By.ID, "auto-subject"))
+            )
+
+            time.sleep(1)
+
+            name_field.send_keys(course.subject_code, " ")
+            time.sleep(1)
+
+            if course.subject_code in course_codes:
+                name_field.send_keys(Keys.RETURN)
+
+            time.sleep(1)
+
+            # Input course number
+            number_field = WebDriverWait(self._driver, self.webdriver_wait_time).until(
+                EC.visibility_of_element_located((By.ID, "course-number"))
+            )
+
+            number_field.click()
+            number_field.send_keys(str(course.number), Keys.RETURN)
+
+            # Wait for "Class Search" page to load by checking for "top" button at bottom of page
+
+            time.sleep(1)
+
             WebDriverWait(self._driver, self.webdriver_wait_time).until(
                 lambda d: d.execute_script("return document.readyState") == "complete"
             )
 
             course_status = self._get_course_status_by_section(course)
         except (TimeoutException, ValueError):
-            return Status(course, None, None, None, None)
+            if _retries_left == 0:
+                return Status(course, None, None, None, None)
+            else:
+                raise
 
         return course_status
 

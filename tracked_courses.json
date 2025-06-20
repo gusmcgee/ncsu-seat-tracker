@@ -1,9 +1,8 @@
 [
-
     {
-        "department": "Cd",
+        "subjectCode": "CSC",
         "number": "216",
         "section": "003",
-        "semester": "2025 Fall Term"
+        "term": "2025 Fall Term"
     }
 ]

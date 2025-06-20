@@ -1,4 +1,5 @@
 import json
+from typing import Self
 
 
 class Course:
@@ -38,7 +39,43 @@ class Course:
             str: A formatted string with the academic term, subject code, course number and section
                  (e.g., "CSC 316-001 | 2025 Fall Term").
         """
-        return f"{self.subject_code} {self.number}-{self.section} - {self.term}"
+        return f"{self.subject_code} {self.number}-{self.section}, {self.term}"
+
+    def __eq__(self, other: Self) -> bool:
+        return all(
+            [
+                self.subject_code == other.subject_code,
+                self.number == other.number,
+                self.section == other.section,
+                self.term == other.term,
+            ]
+        )
+
+    def __bool__(self):
+        return all(
+            [
+                self.subject_code,
+                self.number,
+                self.section,
+            ]
+        )
+
+    def generate_dict(self):
+        return {
+            "subjectCode": self.subject_code,
+            "number": self.number,
+            "section": self.section,
+            "term": self.term,
+        }
+
+
+def course_dict_decoder(course_dict: dict) -> Course:
+    return Course(
+        course_dict["subjectCode"],
+        course_dict["number"],
+        course_dict["section"],
+        course_dict["term"],
+    )
 
 
 def create_course_list(course_list_json_path: str) -> list[Course]:
@@ -47,13 +84,7 @@ def create_course_list(course_list_json_path: str) -> list[Course]:
     with open(course_list_json_path) as f:
         courses_json = json.load(f)
 
-    for course in courses_json:
-        courses.append(
-            Course(
-                course["department"],
-                course["number"],
-                course["section"],
-                course["semester"],)
-        )
+    for course_dict in courses_json:
+        courses.append(course_dict_decoder(course_dict))
 
     return courses

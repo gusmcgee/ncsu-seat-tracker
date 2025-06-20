@@ -7,8 +7,8 @@ from dotenv import load_dotenv
 import os
 
 
-@retry_on_exception()
-def main():
+@retry_on_exception(retries=2)
+def main(_retries_left=0):
     load_dotenv()
 
     # Get json file paths
@@ -38,4 +38,3 @@ if __name__ == "__main__":
 
 # next: make nonexistant course not text every 5 min, implement retry for nonexistant course
 # EA not working stil
-# Everything is broken
