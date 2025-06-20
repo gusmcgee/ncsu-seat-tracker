@@ -38,7 +38,7 @@ class Course:
             str: A formatted string with the academic term, subject code, course number and section
                  (e.g., "CSC 316-001 | 2025 Fall Term").
         """
-        return f"{self.subject_code} {self.number}-{self.section} | {self.term}"
+        return f"{self.subject_code} {self.number}-{self.section} - {self.term}"
 
 
 def create_course_list(course_list_json_path: str) -> list[Course]:

@@ -27,7 +27,12 @@ class Probe:
         pause_between (float): A time in seconds to pause between probing each course.
     """
 
-    def __init__(self, courses: list[Course], pause_between: float=0, webdriver_wait_time: float=10):
+    def __init__(
+        self,
+        courses: list[Course],
+        pause_between: float = 0,
+        webdriver_wait_time: float = 10,
+    ):
         """Intialize a Probe instance with a list of courses to probe.
 
         Args:
@@ -116,7 +121,7 @@ class Probe:
             str: The section number from the specified row.
         """
         row += 1
-        rows_x_path = f'//*[@id="{course.subject_code}-{course.number}"]/table/tbody/tr[{row}]/td[{1}]'
+        rows_x_path = f'//*[@id="{course.subject_code.split()[0]}-{course.number}"]/table/tbody/tr[{row}]/td[{1}]'
 
         element = self._driver.find_element(By.XPATH, rows_x_path)
 
@@ -141,7 +146,7 @@ class Probe:
                         unrecognized.
         """
         row += 1
-        rows_x_path = f'//*[@id="{course.subject_code}-{course.number}"]/table/tbody/tr[{row}]/td[{4}]'
+        rows_x_path = f'//*[@id="{course.subject_code.split()[0]}-{course.number}"]/table/tbody/tr[{row}]/td[{4}]'
 
         element = self._driver.find_element(By.XPATH, rows_x_path)
 
@@ -230,21 +235,15 @@ class Probe:
         name_field = WebDriverWait(self._driver, self.webdriver_wait_time).until(
             EC.visibility_of_element_located((By.ID, "auto-subject"))
         )
+
         time.sleep(1)
 
-        name_field.send_keys(course.subject_code)
+        name_field.send_keys(course.subject_code, " ")
+        time.sleep(1)
 
-        try:
-            self._driver.find_element(
-                By.CLASS_NAME, "typeahead dropdown-menu"
-            ).is_displayed()
-            drop_down_is_present = True
-        except NoSuchElementException:
-            drop_down_is_present = False
-
-        if drop_down_is_present:
+        if course.subject_code in course_codes:
             name_field.send_keys(Keys.RETURN)
-            
+
         time.sleep(1)
 
         # Input course number
@@ -257,14 +256,11 @@ class Probe:
 
         # Wait for "Class Search" page to load by checking for "top" button at bottom of page
 
+        time.sleep(1)
+
         try:
             WebDriverWait(self._driver, self.webdriver_wait_time).until(
-                EC.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        f'//*[@id="{course.subject_code}-{course.number}"]/table/tfoot/tr/td/a',
-                    )
-                )
+                lambda d: d.execute_script("return document.readyState") == "complete"
             )
 
             course_status = self._get_course_status_by_section(course)
@@ -272,3 +268,199 @@ class Probe:
             return Status(course, None, None, None, None)
 
         return course_status
+
+
+course_codes = [
+    "AA",
+    "ACC",
+    "ADN",
+    "AEC",
+    "AEE",
+    "AEHS",
+    "AFS",
+    "AGI",
+    "ALS",
+    "ANS",
+    "ANT",
+    "ARC",
+    "ARE",
+    "ARS",
+    "AS",
+    "AVS",
+    "BAE",
+    "BAET",
+    "BBS",
+    "BCH",
+    "BEC",
+    "BIO",
+    "BIT",
+    "BMA",
+    "BME",
+    "BMME",
+    "BSC",
+    "BUS",
+    "CBS",
+    "CE",
+    "CH",
+    "CHE",
+    "CNR",
+    "COM",
+    "COP",
+    "COS",
+    "CRD",
+    "CS",
+    "CSC",
+    "CSSC",
+    "D",
+    "DAN",
+    "DDN",
+    "DS",
+    "DSA",
+    "E",
+    "EA",
+    "EAC",
+    "EC",
+    "ECD",
+    "ECE",
+    "ECG",
+    "ECI",
+    "ED",
+    "EDP",
+    "EED",
+    "EGR",
+    "EI",
+    "ELM",
+    "ELP",
+    "EM",
+    "EMA",
+    "EMS",
+    "ENG",
+    "ENT",
+    "ENV",
+    "ES",
+    "ET",
+    "FB",
+    "FDS",
+    "FIM",
+    "FM",
+    "FOR",
+    "FPS",
+    "FS",
+    "FSA",
+    "FTD",
+    "FTM",
+    "FW",
+    "GC",
+    "GD",
+    "GEO",
+    "GES",
+    "GGA",
+    "GGS",
+    "GIS",
+    "GN",
+    "GOH",
+    "GSP",
+    "GTI",
+    "HA",
+    "HESA",
+    "HESF",
+    "HESM",
+    "HESO",
+    "HESR",
+    "HESS",
+    "HEST",
+    "HI",
+    "HON",
+    "HS",
+    "HSS",
+    "ID",
+    "IDS",
+    "IMS",
+    "INB",
+    "IS",
+    "ISE",
+    "JDP",
+    "LAR",
+    "LOG",
+    "LPS",
+    "LSC",
+    "M",
+    "MA",
+    "MAA",
+    "MAE",
+    "MB",
+    "MBA",
+    "MEA",
+    "MIE",
+    "MIS",
+    "MLS",
+    "MS",
+    "MSE",
+    "MT",
+    "MUS",
+    "MUT",
+    "NE",
+    "NPS",
+    "NR",
+    "NS",
+    "NTR",
+    "NW",
+    "OR",
+    "PA",
+    "PB",
+    "PCC",
+    "PHI",
+    "PHY",
+    "PO",
+    "PP",
+    "PRK",
+    "PRT",
+    "PS",
+    "PSC",
+    "PSE",
+    "PSY",
+    "PY",
+    "RED",
+    "REL",
+    "SLC",
+    "SMT",
+    "SOC",
+    "SSC",
+    "ST",
+    "STS",
+    "SW",
+    "T",
+    "TC",
+    "TDE",
+    "TE",
+    "TED",
+    "THE",
+    "TMS",
+    "TOX",
+    "TT",
+    "TTM",
+    "USC",
+    "VET",
+    "VMB",
+    "VMC",
+    "VMP",
+    "WGS",
+    "WL",
+    "WLAR",
+    "WLCH",
+    "WLCL",
+    "WLEN",
+    "WLFR",
+    "WLGE",
+    "WLGR",
+    "WLHU",
+    "WLIT",
+    "WLJA",
+    "WLKO",
+    "WLLA",
+    "WLPO",
+    "WLRU",
+    "WLSP",
+    "WRT",
+    "ZO",
+]

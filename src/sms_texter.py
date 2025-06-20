@@ -45,7 +45,7 @@ def construct_dif_msg(
     new_seats_str = f"{new_status_dict["openSeats"]}/{new_status_dict["totalSeats"]}"
     new_wait_lists_seats = new_status_dict["waitListSeats"]
 
-    msg_str = f"{str(course)} status update:"
+    msg_str = f"Status update for {str(course)}:"
 
     if old_status != new_status:
         msg_str += f"\nStatus: {old_status} → {new_status}"
@@ -95,7 +95,7 @@ def create_message(
         # Handle new course
         elif not old_status_dict and new_status_dict:
             status_str = status_dict_to_str(new_status_dict)
-            messages.append(f"\n{str(course)} added:\n{status_str}")
+            messages.append(f"{str(course)} added:\n{status_str}")
 
         # Handle change in status values
         elif old_status_dict and new_status_dict:

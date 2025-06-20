@@ -29,12 +29,13 @@ def main():
 
     texter = SMSTexter()
     for message in messages_to_send:
+        print(message)
         texter.text(str(os.getenv("MY_PHONE_NUMBER")), message)
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception:
-        raise
-        # TODO logging
+    main()
+
+# next: make nonexistant course not text every 5 min, implement retry for nonexistant course
+# EA not working stil
+# Everything is broken

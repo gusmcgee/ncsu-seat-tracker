@@ -25,7 +25,9 @@ class RecordKeeper:
         pause_between (float): A time in seconds to pause between probing each course.
     """
 
-    def __init__(self, courses: list[Course], record_path: str, pause_between: float=0):
+    def __init__(
+        self, courses: list[Course], record_path: str, pause_between: float = 0
+    ):
         """
         Initialize the RecordKeeper with courses to monitor, a record file path, and a probe used to check courses.
 
@@ -109,11 +111,9 @@ class RecordKeeper:
                         (status.course, course_record_dicts[-1], None)
                     )
                 else:
-                    status_changes.append(
-                        (status.course, None, None)
-                    )
+                    status_changes.append((status.course, None, None))
                 continue
-                
+
             new_status_dict = status.get_status_dict()
 
             # Check if any element of the status has changed since last check
@@ -130,16 +130,18 @@ class RecordKeeper:
             else:
                 course_record_dicts.append(new_status_dict)
                 status_changes.append((status.course, None, new_status_dict))
-        
+
         with open(self.record_path, "w") as f:
             json.dump(record, f, indent=2)
 
         return status_changes
 
-    def check_and_save_statuses(self) -> list[tuple[Course, DataDict | None, DataDict | None]]:
+    def check_and_save_statuses(
+        self,
+    ) -> list[tuple[Course, DataDict | None, DataDict | None]]:
         """
         Checks for status changes in the record file, updates the record, and saves it.
-        
+
         This method performs the following steps:
         1. Ensures the record file exists, creating it if necessary.
         2. Loads the existing record from the file, or initializes a new record if the file is empty.
