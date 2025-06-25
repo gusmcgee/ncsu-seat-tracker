@@ -1,7 +1,7 @@
 from twilio.rest import Client
 from typing import TypeAlias
-from course import Course
-from status import Status
+from .course import Course
+from .status import Status
 from dotenv import load_dotenv
 import os
 

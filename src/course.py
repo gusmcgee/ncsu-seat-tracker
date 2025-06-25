@@ -69,7 +69,7 @@ class Course:
         }
 
 
-def course_dict_decoder(course_dict: dict) -> Course:
+def course_dict_decoder(course_dict) -> Course:
     return Course(
         course_dict["subjectCode"],
         course_dict["number"],

@@ -1,4 +1,4 @@
-from course import Course
+from .course import Course
 import time
 from typing import Self
 
@@ -26,7 +26,7 @@ class Status:
         status: str | None,
         open_seats: int | None,
         total_seats: int | None,
-        waitlist_seats: int | None,
+        waitlist_seats: int | None = None,
         time_stamp: float = time.time(),
     ):
         """

@@ -1,4 +1,4 @@
-from course import Course, create_course_list, course_dict_decoder
+from src.course import Course, create_course_list, course_dict_decoder
 import pytest
 
 

@@ -1,8 +1,8 @@
-from course import create_course_list
-from record_keeper import RecordKeeper
+from .course import create_course_list
+from .record_keeper import RecordKeeper
 from pathlib import Path
-from sms_texter import SMSTexter, create_message
-from retry import retry_on_exception
+from .sms_texter import SMSTexter, create_message
+from .retry_on_exception import retry_on_exception
 from dotenv import load_dotenv
 import os
 
@@ -11,6 +11,7 @@ import os
 def main(_retries_left=0):
     load_dotenv()
 
+    print("test")
     # Get json file paths
     script_path = Path(__file__).resolve()
     src_folder_path = script_path.parent

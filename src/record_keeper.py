@@ -1,7 +1,7 @@
-from course import Course, course_dict_decoder
+from .course import Course, course_dict_decoder
 from pathlib import Path
-from status import Status
-from probe import Probe
+from .status import Status
+from .probe import Probe
 from collections import defaultdict
 from typing import TypeAlias
 import json
@@ -53,7 +53,7 @@ class RecordKeeper:
 
         return current_status_list
 
-    def _extract_old_status(self, course_record_dict: defaultdict):
+    def _extract_old_status(self, course_record_dict: dict):
         course = course_dict_decoder(course_record_dict["course"])
         try:
             status_dict = course_record_dict["record"][-1]
