@@ -3,10 +3,14 @@
  */
 const cron = require('node-cron');
 const { exec } = require('child_process');
+const path = require('path');
 
-const command = '/Users/gusmcgee/Desktop/courseSeatListener/venv/bin/python /Users/gusmcgee/Desktop/courseSeatListener/src/main.py';
+// Get the project root directory (one level up from my_scheduler)
+const projectRoot = path.dirname(__dirname);
+const pythonPath = path.join(projectRoot, 'venv', 'bin', 'python');
+const command = `${pythonPath} -m src.main`;
 
 // '*/5 * * * *'
 cron.schedule('* * * * *', () => {
-  exec(command);
+  exec(command, { cwd: projectRoot });
 });
