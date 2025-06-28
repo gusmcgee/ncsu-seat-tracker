@@ -25,6 +25,10 @@ cd my_scheduler
 npm install
 cd ..
 
+# Install PM2 globally for process management
+echo "Installing PM2 process manager..."
+npm install -g pm2
+
 # Install ChromeDriver
 echo "Checking ChromeDriver..."
 if command -v chromedriver &> /dev/null; then

@@ -11,7 +11,6 @@ import os
 def main(_retries_left=0):
     load_dotenv()
 
-    print("test")
     # Get json file paths
     script_path = Path(__file__).resolve()
     src_folder_path = script_path.parent
@@ -36,6 +35,3 @@ def main(_retries_left=0):
 
 if __name__ == "__main__":
     main()
-
-# next: make nonexistant course not text every 5 min, implement retry for nonexistant course
-# EA not working stil
