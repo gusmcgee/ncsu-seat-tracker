@@ -27,13 +27,7 @@ cd ..
 
 # Install PM2 globally for process management
 echo "Installing PM2 process manager..."
-if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-    # Linux - use sudo for global npm packages
-    sudo npm install -g pm2
-else
-    # macOS and other systems
-    npm install -g pm2
-fi
+sudo npm install -g pm2
 
 # Install ChromeDriver
 echo "Checking ChromeDriver..."
