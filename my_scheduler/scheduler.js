@@ -11,6 +11,6 @@ const pythonPath = path.join(projectRoot, 'venv', 'bin', 'python');
 const command = `${pythonPath} -m src.main`;
 
 // '*/5 * * * *'
-cron.schedule('* * * * *', () => {
+cron.schedule('*/5 * * * *', () => {
   exec(command, { cwd: projectRoot });
 });
