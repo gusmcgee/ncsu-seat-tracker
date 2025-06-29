@@ -15,8 +15,6 @@ The scheduler will automatically run the course checker every 5 minutes and send
 
 ## Setup
 
-**Note:** All commands should be run from the `ncsu-seat-tracker` project directory with the virtual environment activated (`source venv/bin/activate`).
-
 1. **Configure your environment and settings:**
    - Get a Twilio account and phone number for SMS notifications ([sign up here](https://www.twilio.com/try-twilio))
    - Create a `.env` file with your SMS credentials:
@@ -44,7 +42,6 @@ The scheduler will automatically run the course checker every 5 minutes and send
    
    ```bash
    ./install-dependencies.sh
-   source venv/bin/activate
    pm2 start my_scheduler/scheduler.js --name "ncsu-seat-tracker"
    ```
 
@@ -63,5 +60,7 @@ pm2 start ncsu-seat-tracker
 **Run a manual check (without scheduler):**
 ```bash
 source venv/bin/activate  # Skip if already in virtual environment
-python -m src.main
+python3 -m src.main
 ```
+
+**For more PM2 commands and management options, see the [PM2 documentation](https://pm2.keymetrics.io/docs/usage/quick-start/).**
