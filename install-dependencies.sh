@@ -26,7 +26,7 @@ npm install
 cd ..
 
 # Install pm2
-echo "Installing pm2 globally (sudo password required)..."
+echo "Installing pm2 globally (sudo password may be required)..."
 sudo npm install -g pm2
 
 # Install ChromeDriver
