@@ -1,10 +1,17 @@
+"""
+Web scraping module for checking NC State course seat availability.
+
+Uses Selenium WebDriver to navigate the NC State course catalog and extract
+seat availability information for tracked courses.
+"""
+
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException, TimeoutException
+from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.remote.webelement import WebElement
 from .course import Course
@@ -17,16 +24,16 @@ from dotenv import load_dotenv
 
 
 class Probe:
-    """A web scraper for checking course availability at NC State University.
+    """
+    Web scraper for checking NC State course seat availability.
 
-    This class manages a Selenium Chrome driver to access the NC State course catalog,
-    search for specified courses, and extract their current enrollment status.
-    It implements the context manager protocol for proper resource management.
+    Uses Selenium WebDriver to navigate the course catalog and extract
+    seat information for multiple courses.
 
     Attributes:
-        courses (list[Course]): A list of Course objects to check availability for.
-        _driver (Chrome): Selenium Chrome webdriver instance (initialized in __enter__).
-        pause_between (float): A time in seconds to pause between probing each course.
+        courses (list[Course]): List of courses to check.
+        pause_between (float): Delay between course checks in seconds.
+        webdriver_wait_time (float): Maximum wait time for web elements.
     """
 
     def __init__(
@@ -35,25 +42,24 @@ class Probe:
         pause_between: float = 0,
         webdriver_wait_time: float = 10,
     ):
-        """Intialize a Probe instance with a list of courses to probe.
+        """
+        Initialize the Probe with courses and timing configuration.
 
         Args:
-            courses (list[Course]): A list of courses to probe.
-            pause_between (float, optional): A time in seconds to pause between probing each course.
+            courses (list[Course]): List of courses to monitor.
+            pause_between (float): Delay between course checks in seconds.
+            webdriver_wait_time (float): Maximum wait time for web elements.
         """
-
         self.courses = courses
         self.pause_between = pause_between
         self.webdriver_wait_time = webdriver_wait_time
 
     def __enter__(self):
-        """Initialize the Chrome webdriver when entering the context manager.
-
-        This method is called when entering a 'with' block and sets up the Selenium
-        Chrome webdriver that will be used for web scraping.
+        """
+        Initialize and configure the Chrome WebDriver.
 
         Returns:
-            self: The Probe instance with initialized webdriver.
+            Probe: Self for context manager usage.
         """
         options = Options()
         options.add_argument("--disable-extensions")
@@ -79,27 +85,15 @@ class Probe:
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):
-        """Clean up resources when exiting the context manager.
-
-        This method is called when exiting a 'with' block and ensures that
-        the Chrome webdriver is properly closed to release system resources.
-
-        Args:
-            exc_type: The exception type, if any.
-            exc_val: The exception value, if any.
-            exc_tb: The exception traceback, if any.
-        """
+        """Close the WebDriver and clean up resources."""
         self._driver.quit()
 
     def probe_courses(self) -> list[Status]:
-        """Checks the availability status for all courses in the course list.
-
-        This method iterates through all Course objects provided during initialization
-        and retrieves their current enrollment status from the NC State course catalog.
+        """
+        Check seat availability for all tracked courses.
 
         Returns:
-            list[Status]: A list of Status objects containing the current enrollment
-                         information for each course.
+            list[Status]: Status objects for each course checked.
         """
         statuses = []
 
@@ -110,17 +104,15 @@ class Probe:
         return statuses
 
     def _get_section_value(self, course: Course, row: int) -> str:
-        """Extract the section number from a specific row in the course table.
-
-        This private method retrieves the section identifier from a specified row
-        in the course listing table on a course catalog page.
+        """
+        Extract section number from a table row.
 
         Args:
-            course (Course): The course object containing subject code and number.
-            row (int): Zero-indexed row number in the course table.
+            course (Course): Course to get section for.
+            row (int): Zero-based row index in the course table.
 
         Returns:
-            str: The section number from the specified row.
+            str: Section number text.
         """
         row += 1
         rows_x_path = f'//*[@id="{course.subject_code.split()[0]}-{course.number}"]/table/tbody/tr[{row}]/td[{1}]'
@@ -130,22 +122,15 @@ class Probe:
         return element.text
 
     def _get_status(self, course: Course, row: int) -> Status:
-        """Extract enrollment status information from a specific row in the course table.
-
-        This private method parses the enrollment status from a specified row in the
-        course listing table, extracts the details, and uses them to create a status
-        instance.
+        """
+        Extract seat availability status from a table row.
 
         Args:
-            course (Course): The course object containing identifying information.
-            row (int): Zero-indexed row number in the course table.
+            course (Course): Course to get status for.
+            row (int): Zero-based row index in the course table.
 
         Returns:
-            Status: A Status object containing the parsed enrollment information.
-
-        Raises:
-            ValueError: If the format of the course availability information is
-                        unrecognized.
+            Status: Parsed seat availability information.
         """
         row += 1
         rows_x_path = f'//*[@id="{course.subject_code.split()[0]}-{course.number}"]/table/tbody/tr[{row}]/td[{4}]'
@@ -176,24 +161,24 @@ class Probe:
         return course_status
 
     def _get_course_status_by_section(self, course: Course) -> Status:
-        """Find and extract status information for a specific course section.
-
-        This private method iterates through all rows in the course table until it finds
-        the row matching the desired section number, then extracts the enrollment status.
+        """
+        Find and return status for a specific course section.
 
         Args:
-            course (Course): The course object containing the section to search for.
+            course (Course): Course with section to locate.
 
         Returns:
-            Status: A Status object containing the parsed enrollment information for the
-                   specified course section.
+            Status: Seat availability for the specified section.
 
         Raises:
-            ValueError: If the specified course and section cannot be found in the page.
+            ValueError: If the course section cannot be found.
         """
         section_number = course.section
         i = 0
+        iteration_limit = 1000
         while True:
+            if i >= iteration_limit:
+                raise RuntimeError(f"Iteration limit reached ({iteration_limit}). Possible infinite loop.")
             try:
                 if self._get_section_value(course, i) == section_number:
                     course_status = self._get_status(course, i)
@@ -204,33 +189,32 @@ class Probe:
                 raise ValueError(f"{str(course)} cannot be located.") from e
 
     def _slow_type(self, text: str, element: WebElement, time_increment: float = 0.05):
+        """
+        Type text slowly into a web element to avoid input issues.
+
+        Args:
+            text (str): Text to type.
+            element (WebElement): Target web element.
+            time_increment (float): Delay between keystrokes in seconds.
+        """
         for value in text:
             element.send_keys(value)
             time.sleep(time_increment)
 
     @retry_on_exception(retries=3)
     def check_status(self, course: Course, _retries_left=0) -> Status:
-        """Check the enrollment status of a specific course.
+        """
+        Check seat availability for a single course.
 
-        This method navigates to the NC State course catalog website, searches for the
-        specified course, and retrieves its current enrollment status.
-
-        The process involves:
-        1. Opening the course catalog website
-        2. Entering the term, subject code, and course number
-        3. Submitting the search form
-        4. Waiting for the search results to load
-        5. Finding the specific section and extracting its status information
+        Navigates to the NC State course catalog, searches for the course,
+        and extracts seat availability information.
 
         Args:
-            course (Course): The course to check status for.
+            course (Course): Course to check.
+            _retries_left (int): Retries remaining (used by retry decorator).
 
         Returns:
-            Status: A Status object containing the current enrollment information.
-
-        Raises:
-            TimeoutException: If page elements don't load within the expected time.
-            ValueError: If the specified course and section cannot be found.
+            Status: Current seat availability status.
         """
         try:
             self._driver.get("https://webappprd.acs.ncsu.edu/php/coursecat/index.php")
@@ -272,8 +256,7 @@ class Probe:
             )
 
             course_status = self._get_course_status_by_section(course)
-        except (TimeoutException, ValueError) as e:
-            print(e)
+        except ValueError:
             if _retries_left == 0:
                 return Status(course, None, None, None, None)
             else:

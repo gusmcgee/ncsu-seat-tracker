@@ -27,9 +27,13 @@ venv/
 .env.*
 
 # Project Specific
-context/*.json
-window_sizes.json
-apis.json
+status_record.json
+tracked_courses.json
+
+
+# Logs
+logs/*.log
+*.log
 
 # IDE
 .vscode/
@@ -38,7 +42,3 @@ apis.json
 # OS Files
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
-logs/

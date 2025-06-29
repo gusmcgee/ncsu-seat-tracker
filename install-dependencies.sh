@@ -63,5 +63,14 @@ else
     fi
 fi
 
+# Check json files for status record and courses to track
+echo ""
+echo "Checking for status_record.json"
+touch status_record.json
+
+echo "Checking for tracked_courses.json"
+touch tracked_courses.json
+echo ""
+
 echo "All possibe dependencies installed!"
 

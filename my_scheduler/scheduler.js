@@ -12,5 +12,8 @@ const command = `${pythonPath} -m src.main`;
 
 // '*/5 * * * *'
 cron.schedule('*/5 * * * *', () => {
-  exec(command, { cwd: projectRoot });
+  exec(command, { 
+    cwd: projectRoot,
+    stdio: ['ignore', 'ignore', 'ignore']  // Suppress stdout/stderr to avoid PM2 duplicate logs
+  });
 });

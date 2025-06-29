@@ -9,6 +9,7 @@ import pytest
 
 @pytest.fixture()
 def status_instance():
+    """Create a Status instance with Open status and 5/125 seats."""
     course = Course("CSC", "216", "003", "2025 Fall Term")
     return Status(course, "Open", 5, 125, None)
 

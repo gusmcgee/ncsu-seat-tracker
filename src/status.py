@@ -1,3 +1,9 @@
+"""
+Course seat availability status representation.
+
+Defines the Status class for storing and managing course seat availability data.
+"""
+
 from .course import Course
 import time
 from typing import Self
@@ -5,19 +11,15 @@ from typing import Self
 
 class Status:
     """
-    Represents the enrollment status of a course at a specific point in time.
-
-    This class encapsulates all relevant enrollment information for a course,
-    including its open/closed/waitlist/reserved status, number of available seats, total capacity,
-    waitlist seats (if applicable), and a timestamp of when the status was created.
+    Represents seat availability status for a course at a specific time.
 
     Attributes:
-        course (Course): The course this status pertains to.
-        status (str): The enrollment status ("Open", "Closed", "Waitlisted", "Reserved").
-        open_seats (int): The number of available seats.
-        total_seats (int): The total capacity of the course.
-        waitlist_seats (int | None): The number of waitlist positions, or None if no waitlist.
-        time_stamp (float): Unix timestamp when this status was recorded.
+        course (Course): The course this status belongs to.
+        status (str | None): Current enrollment status (e.g., "Open", "Waitlist").
+        open_seats (int | None): Number of available seats.
+        total_seats (int | None): Total number of seats in the course.
+        waitlist_seats (int | None): Number of waitlist seats available.
+        time_stamp (float): Unix timestamp when status was recorded.
     """
 
     def __init__(
@@ -26,38 +28,32 @@ class Status:
         status: str | None,
         open_seats: int | None,
         total_seats: int | None,
-        waitlist_seats: int | None = None,
-        time_stamp: float = time.time(),
+        waitlist_seats: int | None = None
     ):
         """
-        Creates a status object with enrollment information and records the current timestamp.
+        Initialize a Status instance with seat availability data.
 
         Args:
-            course (Course): The course this status pertains to.
-            status (str): The enrollment status ("Open", "Closed", "Waitlisted", "Reserved").
-            open_seats (str): The number of available seats as a string.
-            total_seats (str): The total capacity of the course as a string.
-            waitlist_seats (str): The number of waitlist positions, or empty string if no waitlist.
-            time_stamp (float, optional): Unix timestamp when this status was recorded.
+            course (Course): The course this status represents.
+            status (str | None): Current enrollment status.
+            open_seats (int | None): Number of available seats.
+            total_seats (int | None): Total number of seats.
+            waitlist_seats (int | None): Number of waitlist seats available.
+            time_stamp (float): Unix timestamp (defaults to current time).
         """
         self.course = course
         self.status = status
         self.open_seats = open_seats
         self.total_seats = total_seats
         self.waitlist_seats = waitlist_seats
-        self.time_stamp = time_stamp
+        self.time_stamp = time.time()
 
     def get_status_dict(self) -> dict:
         """
-        Convert the status information to a dictionary format.
+        Convert status data to dictionary format for storage to JSON file.
 
         Returns:
-            dict: A dictionary containing the status information with the following keys:
-                - "status": The enrollment status ("Open", "Closed", "Waitlist", "Reserved").
-                - "timeStamp": Unix timestamp when this status was recorded.
-                - "openSeats": Number of available seats.
-                - "totalSeats": Total capacity of the course.
-                - "waitListSeats": Number of waitlist positions, or None if no waitlist.
+            dict: Dictionary containing all status information.
         """
         return {
             "status": self.status,
@@ -73,14 +69,10 @@ class Status:
 
     def __str__(self):
         """
-        Creates a formatted string containing the enrollment status,
-        number of open seats, total seats, and waitlist information
-        (if applicable).
+        Return a formatted string representation of the status.
 
         Returns:
-            str: A formatted string representation of the status,
-                 (e.g.: "Status: Waitlist | Open Seats: 0 | Total Seats: 30 | Waitlist: 2",
-                 "Status: Open | Open Seats: 5 | Total Seats: 30"
+            str: Multi-line string showing status, seats, and waitlist info.
         """
 
         return_msg = (
@@ -93,6 +85,12 @@ class Status:
         return return_msg
 
     def __bool__(self) -> bool:
+        """
+        Return True if any status information is available.
+
+        Returns:
+            bool: True if status contains meaningful data.
+        """
         return any(
             [
                 bool(self.status),
@@ -103,6 +101,12 @@ class Status:
         )
 
     def __eq__(self, other: Self) -> bool:
+        """
+        Check equality between two Status objects.
+
+        Returns:
+            bool: True if all status fields are equal excluding timestamp.
+        """
         return all(
             [
                 self.course == other.course,

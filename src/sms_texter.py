@@ -1,3 +1,9 @@
+"""
+SMS notification module for course seat availability changes.
+
+Handles sending SMS messages via Twilio when course status changes are detected.
+"""
+
 from twilio.rest import Client
 from typing import TypeAlias
 from .course import Course
@@ -9,13 +15,25 @@ DataDict: TypeAlias = dict[str, str | int | float | None]
 
 
 class SMSTexter:
+    """
+    SMS client for sending course status notifications via Twilio.
+    """
+
     def __init__(self):
+        """Initialize Twilio client with credentials from environment variables."""
         load_dotenv()
         account_sid = os.getenv("TWILIO_SID")
         auth_token = os.getenv("TWILIO_AUTH_TOKEN")
         self.client = Client(account_sid, auth_token)
 
     def text(self, number: str, message_body: str):
+        """
+        Send an SMS message to the specified number.
+
+        Args:
+            number (str): Phone number to send message to.
+            message_body (str): Content of the SMS message.
+        """
         # message = self.client.messages.create(
         self.client.messages.create(
             from_=os.getenv("TWILIO_PHONE_NUMBER"), body=message_body, to=number
@@ -23,6 +41,16 @@ class SMSTexter:
 
 
 def construct_dif_msg(old_status: Status, new_status: Status) -> str:
+    """
+    Create a formatted message showing changes between two course statuses.
+
+    Args:
+        old_status (Status): Previous course status.
+        new_status (Status): Current course status.
+
+    Returns:
+        str: Formatted message highlighting status differences.
+    """
     course = new_status.course
 
     old_status_str = old_status.status
@@ -56,10 +84,18 @@ def construct_dif_msg(old_status: Status, new_status: Status) -> str:
     return msg_str
 
 
-def create_message(
-    courses: list[Course],
+def create_messages(
     status_changes: list[tuple[str, Course, Status | None, Status | None]],
 ) -> list[str]:
+    """
+    Generate SMS messages for a list of course status changes.
+
+    Args:
+        status_changes: List of tuples containing (action, course, old_status, new_status).
+
+    Returns:
+        list[str]: List of formatted SMS messages ready to send.
+    """
     messages = []
 
     for status_tuple in status_changes:
