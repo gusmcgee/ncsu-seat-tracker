@@ -59,6 +59,7 @@ pm2 start ncsu-seat-tracker
 
 **Run a manual check (without scheduler):**
 ```bash
+cd /path/to/ncsu-seat-tracker  # Navigate to the project directory
 source venv/bin/activate  # Skip if already in virtual environment
 python3 -m src.main
 ```
