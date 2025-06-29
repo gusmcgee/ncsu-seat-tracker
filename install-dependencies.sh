@@ -27,7 +27,13 @@ cd ..
 
 # Install PM2 globally for process management
 echo "Installing PM2 process manager..."
-sudo npm install -g pm2
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    # macOS - no sudo needed
+    npm install -g pm2
+else
+    # Linux and other systems - use sudo
+    sudo npm install -g pm2
+fi
 
 # Install ChromeDriver
 echo "Checking ChromeDriver..."
@@ -43,14 +49,11 @@ else
             echo "⚠️  Homebrew not found. Please install ChromeDriver manually or install Homebrew first."
         fi
     elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-        # Linux - Install Chromium and ChromeDriver
-        echo "Installing Chromium and ChromeDriver for Linux..."
+        # Linux - Install ChromeDriver
+        echo "Installing ChromeDriver for Linux..."
         
         # Update package list
         sudo apt-get update
-        
-        # Install Chromium browser
-        sudo apt-get install -y chromium-browser
         
         # Install ChromeDriver
         sudo apt-get install -y chromium-chromedriver
@@ -60,7 +63,7 @@ else
             sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
         fi
         
-        echo "Chromium browser and ChromeDriver installed"
+        echo "ChromeDriver installed"
     else
         echo "⚠️  Unsupported OS. Please install ChromeDriver manually."
     fi

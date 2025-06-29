@@ -1,6 +1,50 @@
 # Course Seat Listener
 
-A Python-based web scraper that monitors course availability at NC State University and sends SMS notifications when seats become available or status changes.
+A Python-based web scraper that monitors course availability at NC State University and sends SMS notifications when seats become available.
+The scheduler will automatically run the course checker every 5 minutes and send messages when seat availability changes.
 
-To start scheudler run: pm2 start my_scheduler/scheduler.js --name "course-scheduler"
-To stop scheduler run: pm2 stop course-scheduler
+**Designed for:** Raspberry Pi or other always-on Linux/macOS devices. The system requires continuous operation to monitor courses properly.
+
+**Supported:** Ubuntu-based Linux and macOS. Windows is untested.
+
+## Requirements
+- Python 3.x
+- Node.js
+- Chrome or Chromium browser
+- Homebrew (macOS only)
+- sudo access (for installing global packages)
+
+## Setup
+
+1. **Configure your environment and settings:**
+   - Get a Twilio account and phone number for SMS notifications ([sign up here](https://www.twilio.com/try-twilio))
+   - Create a `.env` file with your SMS credentials:
+     ```
+     TWILIO_ACCOUNT_SID=your_account_sid
+     TWILIO_AUTH_TOKEN=your_auth_token
+     TWILIO_PHONE_NUMBER=your_twilio_number
+     YOUR_PHONE_NUMBER=your_personal_number
+     ```
+   - Add courses to monitor in `tracked_courses.json` (example format):
+     ```json
+     [
+       {
+         "subjectCode": "CSC",
+         "number": "316",
+         "section": "001",
+         "term": "2025 Fall Term"
+       }
+     ]
+     ```
+
+2. **Install dependencies and start scheduler:**
+   ```bash
+   ./install-dependencies.sh
+   source venv/bin/activate
+   pm2 start my_scheduler/scheduler.js --name "course-listener-event-scheduler"
+   ```
+
+3. **Stop the scheduler:**
+   ```bash
+   pm2 stop course-scheduler
+   ```
