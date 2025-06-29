@@ -1,6 +1,17 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+ruff.toml
 
 # Node.js
 node_modules/
