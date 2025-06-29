@@ -15,7 +15,7 @@ The scheduler will automatically run the course checker every 5 minutes and send
 
 ## Setup
 
-**Note:** All commands should be run from the `ncsu-seat-tracker` project directory.
+**Note:** All commands should be run from the `ncsu-seat-tracker` project directory with the virtual environment activated (`source venv/bin/activate`).
 
 1. **Configure your environment and settings:**
    - Get a Twilio account and phone number for SMS notifications ([sign up here](https://www.twilio.com/try-twilio))

@@ -25,15 +25,9 @@ cd my_scheduler
 npm install
 cd ..
 
-# Install PM2 globally for process management
-echo "Installing PM2 process manager..."
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    # macOS - no sudo needed
-    npm install -g pm2
-else
-    # Linux and other systems - use sudo
-    sudo npm install -g pm2
-fi
+# Install pm2
+echo "Installing pm2 globally (sudo password required)..."
+sudo npm install -g pm2
 
 # Install ChromeDriver
 echo "Checking ChromeDriver..."
@@ -70,7 +64,4 @@ else
 fi
 
 echo "All possibe dependencies installed!"
-echo ""
-echo "To activate the Python environment, run: source venv/bin/activate"
-echo ""
 
