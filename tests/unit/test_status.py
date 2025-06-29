@@ -34,7 +34,6 @@ def test_get_status_dict():
     assert status_dict["status"] == "Open"
     assert status_dict["openSeats"] == 5
     assert status_dict["totalSeats"] == 125
-    print(status_dict)
     assert status_dict["waitlistSeats"] is None
     assert "timeStamp" in status_dict
 

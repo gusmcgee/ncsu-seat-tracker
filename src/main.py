@@ -29,7 +29,6 @@ def main(_retries_left=0):
 
     texter = SMSTexter()
     for message in messages_to_send:
-        print(message)
         texter.text(str(os.getenv("MY_PHONE_NUMBER")), message)
 
 
