@@ -3,15 +3,15 @@
 Monitors course seat availability and sends SMS notifications when status changes occur.
 """
 
+import os
+import logging
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
+from dotenv import load_dotenv
 from .sms_texter import SMSTexter, create_messages
 from .retry_on_exception import retry_on_exception
 from .course import create_course_list
 from .record_keeper import RecordKeeper
-from pathlib import Path
-from dotenv import load_dotenv
-import os
-import logging
-from logging.handlers import RotatingFileHandler
 
 # Number of retries for main method incase of exception (eg. network failure, chrome crashing, etc...)
 number_of_retries = 2

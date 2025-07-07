@@ -3,9 +3,9 @@
 Defines the Status class for storing and managing course seat availability data.
 """
 
-from .course import Course
 import time
 from typing import Self
+from .course import Course
 
 
 class Status:
@@ -27,7 +27,7 @@ class Status:
         status: str | None,
         open_seats: int | None,
         total_seats: int | None,
-        waitlist_seats: int | None = None
+        waitlist_seats: int | None = None,
     ):
         """Initialize a Status instance with seat availability data.
 
