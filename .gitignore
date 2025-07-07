@@ -11,7 +11,6 @@ htmlcov/
 *.egg-info/
 build/
 dist/
-ruff.toml
 
 # Node.js
 node_modules/
@@ -38,6 +37,7 @@ logs/*.log
 # IDE
 .vscode/
 .idea/
+ruff.toml
 
 # OS Files
 .DS_Store

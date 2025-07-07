@@ -188,7 +188,7 @@ class Probe:
             except NoSuchElementException as e:
                 raise ValueError(f"{str(course)} cannot be located.") from e
 
-    def _slow_type(self, text: str, element: WebElement, time_increment: float = 0.05):
+    def _slow_type(self, text: str, element: WebElement, time_increment: float = 0.05, tries: int=10):
         """
         Type text slowly into a web element to avoid input issues.
 
@@ -197,9 +197,20 @@ class Probe:
             element (WebElement): Target web element.
             time_increment (float): Delay between keystrokes in seconds.
         """
-        for value in text:
-            element.send_keys(value)
-            time.sleep(time_increment)
+        while tries:
+            element.clear()
+            for value in text:
+                element.send_keys(value)
+                time.sleep(time_increment)
+            
+            if element.get_attribute("value").lower() == text.lower():
+                break
+            elif not tries:
+                raise ValueError(f"After {tries} attempts, the text fields autocorrect continues to interfere with desired input.")
+            
+            time.sleep(1)
+
+            tries -= 1
 
     @retry_on_exception(retries=3)
     def check_status(self, course: Course, _retries_left=0) -> Status:
@@ -245,7 +256,8 @@ class Probe:
             )
 
             number_field.click()
-            number_field.send_keys(str(course.number), Keys.RETURN)
+            self._slow_type(course.number, number_field, time_increment=0.1)
+            number_field.send_keys(Keys.RETURN)
 
             # Wait for "Class Search" page to load by checking for "top" button at bottom of page
 
