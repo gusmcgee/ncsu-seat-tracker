@@ -28,6 +28,7 @@ venv/
 # Project Specific
 status_record.json
 tracked_courses.json
+pydoc-markdown.yml
 
 
 # Logs

@@ -1,6 +1,4 @@
-"""
-Unit tests for the Status class.
-"""
+"""Unit tests for the Status class."""
 
 from src.status import Status
 from src.course import Course

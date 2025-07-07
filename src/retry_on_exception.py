@@ -1,25 +1,22 @@
-"""
-Decorator for automatic exception handling with retry logic.
-"""
+"""Decorator for automatic exception handling with retry logic."""
 
 
 def retry_on_exception(retries=1):
-    """
-    Decorator that retries a function call on exception.
+    """Decorator that retries a function call on exception.
 
     Args:
         retries (int): Maximum number of retry attempts.
 
     Returns:
         function: Decorated function with retry logic.
+
     """
 
     def decorator(func):
         """Inner decorator function."""
 
         def wrapper(*args, **kwargs):
-            """
-            Wrapper that implements retry logic.
+            """Wrapper that implements retry logic.
 
             Injects '_retries_left' parameter into function calls to track
             remaining retry attempts.

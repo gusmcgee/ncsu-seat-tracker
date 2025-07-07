@@ -1,5 +1,4 @@
-"""
-Record keeping module for tracking course seat availability changes.
+"""Record keeping module for tracking course seat availability changes.
 
 Manages storage of course status history and detects changes
 between current and previous seat availability data.
@@ -18,8 +17,7 @@ DataDict: TypeAlias = dict[str, str | int | float | None]
 
 
 class RecordKeeper:
-    """
-    Manages course status tracking and change detection.
+    """Manages course status tracking and change detection.
 
     Stores course seat availability history in JSON format and identifies
     when status changes occur between checks.
@@ -29,18 +27,19 @@ class RecordKeeper:
         record_path (str): Path to the JSON file storing status history.
         pause_between (float): Delay between course checks in seconds.
         probe (Probe): Web scraper for checking current course statuses.
+
     """
 
     def __init__(
         self, courses: list[Course], record_path: str, pause_between: float = 0
     ):
-        """
-        Initialize RecordKeeper with courses and storage configuration.
+        """Initialize RecordKeeper with courses and storage configuration.
 
         Args:
             courses (list[Course]): List of courses to monitor.
             record_path (str): Path to JSON file for storing status history.
             pause_between (float): Delay between course checks in seconds.
+
         """
         self.courses = courses
         self.record_path = record_path
@@ -48,11 +47,11 @@ class RecordKeeper:
         self.probe = Probe(courses, self.pause_between)
 
     def get_current_statuses(self) -> list[Status]:
-        """
-        Retrieve current seat availability for all tracked courses.
+        """Retrieve current seat availability for all tracked courses.
 
         Returns:
             list[Status]: Current status for each course.
+
         """
         with self.probe as p:
             current_status_list = p.probe_courses()
@@ -60,14 +59,14 @@ class RecordKeeper:
         return current_status_list
 
     def _extract_old_status(self, course_record_dict: dict):
-        """
-        Extract the most recent status from a course's record history.
+        """Extract the most recent status from a course's record history.
 
         Args:
             course_record_dict (dict): Dictionary containing course info and record history.
 
         Returns:
             Status | None: Most recent status or None if no history exists.
+
         """
         course = course_dict_decoder(course_record_dict["course"])
         try:
@@ -94,8 +93,7 @@ class RecordKeeper:
     def _updated_record(
         self, record: defaultdict
     ) -> list[tuple[str, Course, Status | None, Status | None]]:
-        """
-        Update status records and identify changes.
+        """Update status records and identify changes.
 
         Compares current statuses with stored history and updates the record
         with new status information.
@@ -106,6 +104,7 @@ class RecordKeeper:
         Returns:
             list[tuple[str, Course, Status | None, Status | None]]:
                 List of status changes with format (change_type, course, old_status, new_status).
+
         """
         updated_statuses = self.get_current_statuses()
         status_changes = []
@@ -155,8 +154,7 @@ class RecordKeeper:
     def check_and_save_statuses(
         self,
     ) -> list[tuple[str, Course, Status | None, Status | None]]:
-        """
-        Check current course statuses and save changes to record file.
+        """Check current course statuses and save changes to record file.
 
         Loads existing status records, checks for changes, and updates the
         JSON file with statuses that have changed.
@@ -164,6 +162,7 @@ class RecordKeeper:
         Returns:
             list[tuple[str, Course, Status | None, Status | None]]:
                 List of detected status changes.
+
         """
         status_changes = []
         path_obj = Path(self.record_path)

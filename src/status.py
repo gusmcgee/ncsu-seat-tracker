@@ -1,5 +1,4 @@
-"""
-Course seat availability status representation.
+"""Course seat availability status representation.
 
 Defines the Status class for storing and managing course seat availability data.
 """
@@ -10,8 +9,7 @@ from typing import Self
 
 
 class Status:
-    """
-    Represents seat availability status for a course at a specific time.
+    """Represents seat availability status for a course at a specific time.
 
     Attributes:
         course (Course): The course this status belongs to.
@@ -20,6 +18,7 @@ class Status:
         total_seats (int | None): Total number of seats in the course.
         waitlist_seats (int | None): Number of waitlist seats available.
         time_stamp (float): Unix timestamp when status was recorded.
+
     """
 
     def __init__(
@@ -30,8 +29,7 @@ class Status:
         total_seats: int | None,
         waitlist_seats: int | None = None
     ):
-        """
-        Initialize a Status instance with seat availability data.
+        """Initialize a Status instance with seat availability data.
 
         Args:
             course (Course): The course this status represents.
@@ -40,6 +38,7 @@ class Status:
             total_seats (int | None): Total number of seats.
             waitlist_seats (int | None): Number of waitlist seats available.
             time_stamp (float): Unix timestamp (defaults to current time).
+
         """
         self.course = course
         self.status = status
@@ -49,11 +48,11 @@ class Status:
         self.time_stamp = time.time()
 
     def get_status_dict(self) -> dict:
-        """
-        Convert status data to dictionary format for storage to JSON file.
+        """Convert status data to dictionary format for storage to JSON file.
 
         Returns:
             dict: Dictionary containing all status information.
+
         """
         return {
             "status": self.status,
@@ -68,13 +67,12 @@ class Status:
         }
 
     def __str__(self):
-        """
-        Return a formatted string representation of the status.
+        """Return a formatted string representation of the status.
 
         Returns:
             str: Multi-line string showing status, seats, and waitlist info.
-        """
 
+        """
         return_msg = (
             f"Status: {self.status}\n" f"Seats: {self.open_seats}/{self.total_seats}\n"
         )
@@ -85,11 +83,11 @@ class Status:
         return return_msg
 
     def __bool__(self) -> bool:
-        """
-        Return True if any status information is available.
+        """Return True if any status information is available.
 
         Returns:
             bool: True if status contains meaningful data.
+
         """
         return any(
             [
@@ -101,11 +99,11 @@ class Status:
         )
 
     def __eq__(self, other: Self) -> bool:
-        """
-        Check equality between two Status objects.
+        """Check equality between two Status objects.
 
         Returns:
             bool: True if all status fields are equal excluding timestamp.
+
         """
         return all(
             [

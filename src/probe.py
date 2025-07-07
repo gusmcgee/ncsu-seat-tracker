@@ -1,31 +1,31 @@
-"""
-Web scraping module for checking NC State course seat availability.
+"""Web scraping module for checking NC State course seat availability.
 
 Uses Selenium WebDriver to navigate the NC State course catalog and extract
 seat availability information for tracked courses.
 """
 
+import platform
+import re
+import time
+
+from dotenv import load_dotenv
 from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.remote.webelement import WebElement
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
 from .course import Course
-from .status import Status
 from .retry_on_exception import retry_on_exception
-import platform
-import time
-import re
-from dotenv import load_dotenv
+from .status import Status
 
 
 class Probe:
-    """
-    Web scraper for checking NC State course seat availability.
+    """Web scraper for checking NC State course seat availability.
 
     Uses Selenium WebDriver to navigate the course catalog and extract
     seat information for multiple courses.
@@ -34,6 +34,7 @@ class Probe:
         courses (list[Course]): List of courses to check.
         pause_between (float): Delay between course checks in seconds.
         webdriver_wait_time (float): Maximum wait time for web elements.
+
     """
 
     def __init__(
@@ -42,24 +43,24 @@ class Probe:
         pause_between: float = 0,
         webdriver_wait_time: float = 10,
     ):
-        """
-        Initialize the Probe with courses and timing configuration.
+        """Initialize the Probe with courses and timing configuration.
 
         Args:
             courses (list[Course]): List of courses to monitor.
             pause_between (float): Delay between course checks in seconds.
             webdriver_wait_time (float): Maximum wait time for web elements.
+
         """
         self.courses = courses
         self.pause_between = pause_between
         self.webdriver_wait_time = webdriver_wait_time
 
     def __enter__(self):
-        """
-        Initialize and configure the Chrome WebDriver.
+        """Initialize and configure the Chrome WebDriver.
 
         Returns:
             Probe: Self for context manager usage.
+
         """
         options = Options()
         options.add_argument("--disable-extensions")
@@ -89,11 +90,11 @@ class Probe:
         self._driver.quit()
 
     def probe_courses(self) -> list[Status]:
-        """
-        Check seat availability for all tracked courses.
+        """Check seat availability for all tracked courses.
 
         Returns:
             list[Status]: Status objects for each course checked.
+
         """
         statuses = []
 
@@ -104,8 +105,7 @@ class Probe:
         return statuses
 
     def _get_section_value(self, course: Course, row: int) -> str:
-        """
-        Extract section number from a table row.
+        """Extract section number from a table row.
 
         Args:
             course (Course): Course to get section for.
@@ -113,6 +113,7 @@ class Probe:
 
         Returns:
             str: Section number text.
+
         """
         row += 1
         rows_x_path = f'//*[@id="{course.subject_code.split()[0]}-{course.number}"]/table/tbody/tr[{row}]/td[{1}]'
@@ -122,8 +123,7 @@ class Probe:
         return element.text
 
     def _get_status(self, course: Course, row: int) -> Status:
-        """
-        Extract seat availability status from a table row.
+        """Extract seat availability status from a table row.
 
         Args:
             course (Course): Course to get status for.
@@ -131,6 +131,7 @@ class Probe:
 
         Returns:
             Status: Parsed seat availability information.
+
         """
         row += 1
         rows_x_path = f'//*[@id="{course.subject_code.split()[0]}-{course.number}"]/table/tbody/tr[{row}]/td[{4}]'
@@ -148,7 +149,7 @@ class Probe:
             seat_info_list.append(None)
         else:
             raise ValueError(
-                f"The format of the course availablity for {str(course)} is unrecognized."
+                f"The format of the course availability for {str(course)} is unrecognized."
             )
 
         status = seat_info_list[0]
@@ -161,8 +162,7 @@ class Probe:
         return course_status
 
     def _get_course_status_by_section(self, course: Course) -> Status:
-        """
-        Find and return status for a specific course section.
+        """Find and return status for a specific course section.
 
         Args:
             course (Course): Course with section to locate.
@@ -172,13 +172,16 @@ class Probe:
 
         Raises:
             ValueError: If the course section cannot be found.
+
         """
         section_number = course.section
         i = 0
         iteration_limit = 1000
         while True:
             if i >= iteration_limit:
-                raise RuntimeError(f"Iteration limit reached ({iteration_limit}). Possible infinite loop.")
+                raise RuntimeError(
+                    f"Iteration limit reached ({iteration_limit}). Possible infinite loop."
+                )
             try:
                 if self._get_section_value(course, i) == section_number:
                     course_status = self._get_status(course, i)
@@ -188,34 +191,45 @@ class Probe:
             except NoSuchElementException as e:
                 raise ValueError(f"{str(course)} cannot be located.") from e
 
-    def _slow_type(self, text: str, element: WebElement, time_increment: float = 0.05, tries: int=10):
-        """
-        Type text slowly into a web element to avoid input issues.
+    def _slow_type(
+        self,
+        text: str,
+        element: WebElement,
+        time_increment: float = 0.05,
+        tries: int = 10,
+    ):
+        """Type text slowly into a web element to avoid input issues.
 
         Args:
             text (str): Text to type.
             element (WebElement): Target web element.
             time_increment (float): Delay between keystrokes in seconds.
+            tries (int): Number of attempts to input text before raising ValueError.
+        
+        Raises:
+            ValueError: If text field entry attempts are exceeded.
+
         """
         while tries:
+            tries -= 1
+            
             element.clear()
             for value in text:
                 element.send_keys(value)
                 time.sleep(time_increment)
-            
-            if element.get_attribute("value").lower() == text.lower():
+
+            if element.get_attribute("value").lower() == text.lower():  # type: ignore
                 break
             elif not tries:
-                raise ValueError(f"After {tries} attempts, the text fields autocorrect continues to interfere with desired input.")
-            
-            time.sleep(1)
+                raise ValueError(
+                    f"After {tries} attempts, the text field's autocorrect continues to interfere with desired input."
+                )
 
-            tries -= 1
+            time.sleep(1)
 
     @retry_on_exception(retries=3)
     def check_status(self, course: Course, _retries_left=0) -> Status:
-        """
-        Check seat availability for a single course.
+        """Check seat availability for a single course.
 
         Navigates to the NC State course catalog, searches for the course,
         and extracts seat availability information.
@@ -226,6 +240,7 @@ class Probe:
 
         Returns:
             Status: Current seat availability status.
+
         """
         try:
             self._driver.get("https://webappprd.acs.ncsu.edu/php/coursecat/index.php")

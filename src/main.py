@@ -1,5 +1,4 @@
-"""
-Main entry point for the NC State seat tracker application.
+"""Main entry point for the NC State seat tracker application.
 
 Monitors course seat availability and sends SMS notifications when status changes occur.
 """
@@ -19,11 +18,11 @@ number_of_retries = 2
 
 
 def setup_logging():
-    """
-    Set up logging configuration with rotating file handlers.
+    """Set up logging configuration with rotating file handlers.
 
     Returns:
         logging.Logger: Configured logger for this program.
+
     """
     script_path = Path(__file__).resolve()
     logs_dir = script_path.parent.parent / "logs"
@@ -59,11 +58,11 @@ def setup_logging():
 
 @retry_on_exception(retries=number_of_retries)
 def main(_retries_left=0):
-    """
-    Check course seat availability and send SMS notifications for changes.
+    """Check course seat availability and send SMS notifications for changes.
 
     Args:
         _retries_left (int): Number of retries remaining (used by retry decorator).
+
     """
     load_dotenv()
 

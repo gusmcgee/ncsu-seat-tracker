@@ -1,5 +1,4 @@
-"""
-SMS notification module for course seat availability changes.
+"""SMS notification module for course seat availability changes.
 
 Handles sending SMS messages via Twilio when course status changes are detected.
 """
@@ -15,9 +14,7 @@ DataDict: TypeAlias = dict[str, str | int | float | None]
 
 
 class SMSTexter:
-    """
-    SMS client for sending course status notifications via Twilio.
-    """
+    """SMS client for sending course status notifications via Twilio."""
 
     def __init__(self):
         """Initialize Twilio client with credentials from environment variables."""
@@ -27,12 +24,12 @@ class SMSTexter:
         self.client = Client(account_sid, auth_token)
 
     def text(self, number: str, message_body: str):
-        """
-        Send an SMS message to the specified number.
+        """Send an SMS message to the specified number.
 
         Args:
             number (str): Phone number to send message to.
             message_body (str): Content of the SMS message.
+
         """
         # message = self.client.messages.create(
         self.client.messages.create(
@@ -41,8 +38,7 @@ class SMSTexter:
 
 
 def construct_dif_msg(old_status: Status, new_status: Status) -> str:
-    """
-    Create a formatted message showing changes between two course statuses.
+    """Create a formatted message showing changes between two course statuses.
 
     Args:
         old_status (Status): Previous course status.
@@ -50,6 +46,7 @@ def construct_dif_msg(old_status: Status, new_status: Status) -> str:
 
     Returns:
         str: Formatted message highlighting status differences.
+
     """
     course = new_status.course
 
@@ -87,14 +84,14 @@ def construct_dif_msg(old_status: Status, new_status: Status) -> str:
 def create_messages(
     status_changes: list[tuple[str, Course, Status | None, Status | None]],
 ) -> list[str]:
-    """
-    Generate SMS messages for a list of course status changes.
+    """Generate SMS messages for a list of course status changes.
 
     Args:
         status_changes: List of tuples containing (action, course, old_status, new_status).
 
     Returns:
         list[str]: List of formatted SMS messages ready to send.
+
     """
     messages = []
 

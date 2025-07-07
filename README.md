@@ -1,112 +1,606 @@
-# NCSU Seat Tracker
+<a id="course"></a>
 
-A Python-based web scraper that monitors course availability at NC State University and sends SMS notifications when seat status changes.
-A scheduler will automatically run the course checker every 5 minutes and send messages when seat availability changes.
+# course
 
-**Designed for:** Raspberry Pi or other always-on Linux/macOS devices. The system requires continuous operation to monitor courses properly.
+Course management module for NC State seat tracker.
 
-**Supported:** Ubuntu-based Linux and macOS. Windows is untested (the dependencies installed by running install-dependencies.sh will have to be installed manually).
+Provides the Course class and functions to create Course instances from JSON data.
 
-## Requirements
-- Python 3.10+
-- Node.js 14+
-- Chrome or Chromium browser
-- Homebrew (macOS only)
+<a id="course.Course"></a>
 
-## Setup
+## Course
 
-1. **Set up SMS notifications with Twilio:**
-   
-   **a) Create Twilio account and get credentials:**
-   - Sign up for a free Twilio account: [https://www.twilio.com/try-twilio](https://www.twilio.com/try-twilio)
-   - After verification, go to your [Twilio Console Dashboard](https://console.twilio.com/)
-   - Note your **Account SID** and **Auth Token** from the dashboard
-   - Generate your Twilio phone number
-   
-   **b) Create environment file with your credentials:**
-   ```bash
-   cd /path/to/ncsu-seat-tracker  # Navigate to the project directory
-   touch .env
-   ```
-   
-   **c) Add your credentials to `.env` in the following format**:
-
-   Use full international format for phone numbers (e.g. +15551234567)
-   ```env
-   TWILIO_SID=your_account_sid_here
-   TWILIO_AUTH_TOKEN=your_auth_token_here  
-   TWILIO_PHONE_NUMBER=your_twilio_phone_number
-   MY_PHONE_NUMBER=your_phone_number
-   ```
- 
-2. **Create `tracked_courses.json` to specify which courses to monitor:**
-   
-   This file tells the system which courses to check for seat availability. Create it in the project root directory:
-   
-   ```bash
-   cd /path/to/ncsu-seat-tracker  # Navigate to the project directory
-   touch tracked_courses.json
-   ```
-
-   **Add your courses to monitor** by editing `tracked_courses.json` with the following format:
-   ```json
-   [
-     {
-       "subjectCode": "CSC",
-       "number": "316", 
-       "section": "001",
-       "term": "2025 Fall Term"
-     },
-     {
-       "subjectCode": "MA",
-       "number": "341",
-       "section": "001", 
-       "term": "2025 Fall Term"
-     }
-   ]
-   ```
-   
-   **To find course information:**
-   - Visit the [NC State Course Catalog](https://www.acs.ncsu.edu/php/coursecat/)
-   - Use the exact subject code (e.g., "CSC", "MA", "ENG") 
-   - Course number should be a string (e.g., "316", "341")
-   - Section format is typically "001", "002", etc.
-   - Term format: "YYYY Fall Term", "YYYY Spring Term", "YYYY Summer Term 1", or "YYYY Summer Term 2"
-
-3. **Install dependencies and start automated monitoring:**
-   
-   **a) Ensure all requirements are installed** (see Requirements section above)
-   
-   **b) Install all dependencies automatically:**
-   
-   This script installs Python packages, Node.js dependencies, PM2 process manager, and ChromeDriver:
-   ```bash
-   ./install-dependencies.sh
-   ```
-   **c) Start the automated course monitoring:**
-   
-   PM2 will run the scheduler in the background, checking courses every 5 minutes:
-   ```bash
-   pm2 start my_scheduler/scheduler.js --name "ncsu-seat-tracker"
-   ```
-
-## Management
-
-**Stop the scheduler:**
-```bash
-pm2 stop ncsu-seat-tracker
+```python
+class Course()
 ```
 
-**Restart the scheduler:**
-```bash
-pm2 start ncsu-seat-tracker
+Represents an NC State course with identifying information.
+
+**Attributes**:
+
+- `subject_code` _str_ - The department or subject code (e.g., "CSC").
+- `number` _str_ - The course number (e.g., "316").
+- `section` _str_ - The section identifier (e.g., "001").
+- `term` _str_ - The academic term identifier (e.g., "2025 Fall Term").
+
+<a id="course.Course.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(subject_code: str, number: str, section: str, term: str)
 ```
 
-**Run a manual check (without scheduler):**
-```bash
-cd /path/to/ncsu-seat-tracker  # Navigate to the project directory
-source venv/bin/activate  # Skip if already in virtual environment
-python3 -m src.main
+Initialize a Course instance with identifying information.
+
+**Arguments**:
+
+- `subject_code` _str_ - The department or subject code (e.g., "CSC").
+- `number` _str_ - The course number (e.g., "316").
+- `section` _str_ - The section identifier (e.g., "001").
+- `term` _str_ - The academic term identifier (e.g., "2025 Fall Term").
+
+<a id="course.Course.__str__"></a>
+
+#### \_\_str\_\_
+
+```python
+def __str__()
 ```
 
-**For more PM2 commands and management options, see the [PM2 documentation](https://pm2.keymetrics.io/docs/usage/quick-start/).**
+Return a string representation of the course.
+
+**Returns**:
+
+- `str` - A formatted string with subject code, course number, section, and term
+  (e.g., "CSC 316-001, 2025 Fall Term").
+
+<a id="course.Course.__eq__"></a>
+
+#### \_\_eq\_\_
+
+```python
+def __eq__(other: Self) -> bool
+```
+
+Checks for equality between this Course object and another.
+
+**Arguments**:
+
+- `other` _Course_ - The other course to compare.
+  
+
+**Returns**:
+
+- `bool` - True if subject_code, number, section and term are equal. Otherwise False.
+
+<a id="course.Course.__bool__"></a>
+
+#### \_\_bool\_\_
+
+```python
+def __bool__()
+```
+
+Return the boolean value of the Course object.
+
+A Course is considered "truthy" if it has non-empty values for
+subject_code, number, and section. The term is not checked as
+it may be optional in some contexts.
+
+**Returns**:
+
+- `bool` - True if subject_code, number, and section are all non-empty,
+  False otherwise.
+
+<a id="course.Course.generate_dict"></a>
+
+#### generate\_dict
+
+```python
+def generate_dict()
+```
+
+Generate a dictionary representation of the Course object.
+
+**Returns**:
+
+- `dict` - A dictionary containing the course information with keys:
+  - "subjectCode": The department or subject code
+  - "number": The course number
+  - "section": The section identifier
+  - "term": The academic term
+
+<a id="course.course_dict_decoder"></a>
+
+#### course\_dict\_decoder
+
+```python
+def course_dict_decoder(course_dict) -> Course
+```
+
+Create a Course object from a dictionary representation.
+
+**Arguments**:
+
+- `course_dict` _dict_ - A dictionary containing course information with keys:
+  - "subjectCode": The department or subject code
+  - "number": The course number
+  - "section": The section identifier
+  - "term": The academic term
+  
+
+**Returns**:
+
+- `Course` - A Course object created from the dictionary data.
+
+<a id="course.create_course_list"></a>
+
+#### create\_course\_list
+
+```python
+def create_course_list(course_list_json_path: str) -> list[Course]
+```
+
+Create a list of Course objects from a JSON file using course_dict_decoder.
+
+**Arguments**:
+
+- `course_list_json_path` _str_ - Path to the JSON file containing course data.
+  The JSON should contain an array of objects, where each object has
+  the keys: "subjectCode", "number", "section", and "term".
+  
+
+**Returns**:
+
+- `list[Course]` - A list of Course objects created from the JSON data.
+  
+
+**Raises**:
+
+- `json.JSONDecodeError` - If the file is empty or contains invalid JSON.
+
+<a id="__init__"></a>
+
+# \_\_init\_\_
+
+<a id="retry_on_exception"></a>
+
+# retry\_on\_exception
+
+Decorator for automatic exception handling with retry logic.
+
+<a id="retry_on_exception.retry_on_exception"></a>
+
+#### retry\_on\_exception
+
+```python
+def retry_on_exception(retries=1)
+```
+
+Decorator that retries a function call on exception.
+
+**Arguments**:
+
+- `retries` _int_ - Maximum number of retry attempts.
+  
+
+**Returns**:
+
+- `function` - Decorated function with retry logic.
+
+<a id="probe"></a>
+
+# probe
+
+Web scraping module for checking NC State course seat availability.
+
+Uses Selenium WebDriver to navigate the NC State course catalog and extract
+seat availability information for tracked courses.
+
+<a id="probe.Probe"></a>
+
+## Probe
+
+```python
+class Probe()
+```
+
+Web scraper for checking NC State course seat availability.
+
+Uses Selenium WebDriver to navigate the course catalog and extract
+seat information for multiple courses.
+
+**Attributes**:
+
+- `courses` _list[Course]_ - List of courses to check.
+- `pause_between` _float_ - Delay between course checks in seconds.
+- `webdriver_wait_time` _float_ - Maximum wait time for web elements.
+
+<a id="probe.Probe.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(courses: list[Course],
+             pause_between: float = 0,
+             webdriver_wait_time: float = 10)
+```
+
+Initialize the Probe with courses and timing configuration.
+
+**Arguments**:
+
+- `courses` _list[Course]_ - List of courses to monitor.
+- `pause_between` _float_ - Delay between course checks in seconds.
+- `webdriver_wait_time` _float_ - Maximum wait time for web elements.
+
+<a id="probe.Probe.__enter__"></a>
+
+#### \_\_enter\_\_
+
+```python
+def __enter__()
+```
+
+Initialize and configure the Chrome WebDriver.
+
+**Returns**:
+
+- `Probe` - Self for context manager usage.
+
+<a id="probe.Probe.__exit__"></a>
+
+#### \_\_exit\_\_
+
+```python
+def __exit__(exc_type, exc_val, exc_tb)
+```
+
+Close the WebDriver and clean up resources.
+
+<a id="probe.Probe.probe_courses"></a>
+
+#### probe\_courses
+
+```python
+def probe_courses() -> list[Status]
+```
+
+Check seat availability for all tracked courses.
+
+**Returns**:
+
+- `list[Status]` - Status objects for each course checked.
+
+<a id="probe.Probe.check_status"></a>
+
+#### check\_status
+
+```python
+@retry_on_exception(retries=3)
+def check_status(course: Course, _retries_left=0) -> Status
+```
+
+Check seat availability for a single course.
+
+Navigates to the NC State course catalog, searches for the course,
+and extracts seat availability information.
+
+**Arguments**:
+
+- `course` _Course_ - Course to check.
+- `_retries_left` _int_ - Retries remaining (used by retry decorator).
+  
+
+**Returns**:
+
+- `Status` - Current seat availability status.
+
+<a id="record_keeper"></a>
+
+# record\_keeper
+
+Record keeping module for tracking course seat availability changes.
+
+Manages storage of course status history and detects changes
+between current and previous seat availability data.
+
+<a id="record_keeper.RecordKeeper"></a>
+
+## RecordKeeper
+
+```python
+class RecordKeeper()
+```
+
+Manages course status tracking and change detection.
+
+Stores course seat availability history in JSON format and identifies
+when status changes occur between checks.
+
+**Attributes**:
+
+- `courses` _list[Course]_ - List of courses to monitor.
+- `record_path` _str_ - Path to the JSON file storing status history.
+- `pause_between` _float_ - Delay between course checks in seconds.
+- `probe` _Probe_ - Web scraper for checking current course statuses.
+
+<a id="record_keeper.RecordKeeper.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(courses: list[Course],
+             record_path: str,
+             pause_between: float = 0)
+```
+
+Initialize RecordKeeper with courses and storage configuration.
+
+**Arguments**:
+
+- `courses` _list[Course]_ - List of courses to monitor.
+- `record_path` _str_ - Path to JSON file for storing status history.
+- `pause_between` _float_ - Delay between course checks in seconds.
+
+<a id="record_keeper.RecordKeeper.get_current_statuses"></a>
+
+#### get\_current\_statuses
+
+```python
+def get_current_statuses() -> list[Status]
+```
+
+Retrieve current seat availability for all tracked courses.
+
+**Returns**:
+
+- `list[Status]` - Current status for each course.
+
+<a id="record_keeper.RecordKeeper.check_and_save_statuses"></a>
+
+#### check\_and\_save\_statuses
+
+```python
+def check_and_save_statuses(
+) -> list[tuple[str, Course, Status | None, Status | None]]
+```
+
+Check current course statuses and save changes to record file.
+
+Loads existing status records, checks for changes, and updates the
+JSON file with statuses that have changed.
+
+**Returns**:
+
+  list[tuple[str, Course, Status | None, Status | None]]:
+  List of detected status changes.
+
+<a id="main"></a>
+
+# main
+
+Main entry point for the NC State seat tracker application.
+
+Monitors course seat availability and sends SMS notifications when status changes occur.
+
+<a id="main.setup_logging"></a>
+
+#### setup\_logging
+
+```python
+def setup_logging()
+```
+
+Set up logging configuration with rotating file handlers.
+
+**Returns**:
+
+- `logging.Logger` - Configured logger for this program.
+
+<a id="main.main"></a>
+
+#### main
+
+```python
+@retry_on_exception(retries=number_of_retries)
+def main(_retries_left=0)
+```
+
+Check course seat availability and send SMS notifications for changes.
+
+**Arguments**:
+
+- `_retries_left` _int_ - Number of retries remaining (used by retry decorator).
+
+<a id="status"></a>
+
+# status
+
+Course seat availability status representation.
+
+Defines the Status class for storing and managing course seat availability data.
+
+<a id="status.Status"></a>
+
+## Status
+
+```python
+class Status()
+```
+
+Represents seat availability status for a course at a specific time.
+
+**Attributes**:
+
+- `course` _Course_ - The course this status belongs to.
+- `status` _str | None_ - Current enrollment status (e.g., "Open", "Waitlist").
+- `open_seats` _int | None_ - Number of available seats.
+- `total_seats` _int | None_ - Total number of seats in the course.
+- `waitlist_seats` _int | None_ - Number of waitlist seats available.
+- `time_stamp` _float_ - Unix timestamp when status was recorded.
+
+<a id="status.Status.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(course: Course,
+             status: str | None,
+             open_seats: int | None,
+             total_seats: int | None,
+             waitlist_seats: int | None = None)
+```
+
+Initialize a Status instance with seat availability data.
+
+**Arguments**:
+
+- `course` _Course_ - The course this status represents.
+- `status` _str | None_ - Current enrollment status.
+- `open_seats` _int | None_ - Number of available seats.
+- `total_seats` _int | None_ - Total number of seats.
+- `waitlist_seats` _int | None_ - Number of waitlist seats available.
+- `time_stamp` _float_ - Unix timestamp (defaults to current time).
+
+<a id="status.Status.get_status_dict"></a>
+
+#### get\_status\_dict
+
+```python
+def get_status_dict() -> dict
+```
+
+Convert status data to dictionary format for storage to JSON file.
+
+**Returns**:
+
+- `dict` - Dictionary containing all status information.
+
+<a id="status.Status.__str__"></a>
+
+#### \_\_str\_\_
+
+```python
+def __str__()
+```
+
+Return a formatted string representation of the status.
+
+**Returns**:
+
+- `str` - Multi-line string showing status, seats, and waitlist info.
+
+<a id="status.Status.__bool__"></a>
+
+#### \_\_bool\_\_
+
+```python
+def __bool__() -> bool
+```
+
+Return True if any status information is available.
+
+**Returns**:
+
+- `bool` - True if status contains meaningful data.
+
+<a id="status.Status.__eq__"></a>
+
+#### \_\_eq\_\_
+
+```python
+def __eq__(other: Self) -> bool
+```
+
+Check equality between two Status objects.
+
+**Returns**:
+
+- `bool` - True if all status fields are equal excluding timestamp.
+
+<a id="sms_texter"></a>
+
+# sms\_texter
+
+SMS notification module for course seat availability changes.
+
+Handles sending SMS messages via Twilio when course status changes are detected.
+
+<a id="sms_texter.SMSTexter"></a>
+
+## SMSTexter
+
+```python
+class SMSTexter()
+```
+
+SMS client for sending course status notifications via Twilio.
+
+<a id="sms_texter.SMSTexter.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__()
+```
+
+Initialize Twilio client with credentials from environment variables.
+
+<a id="sms_texter.SMSTexter.text"></a>
+
+#### text
+
+```python
+def text(number: str, message_body: str)
+```
+
+Send an SMS message to the specified number.
+
+**Arguments**:
+
+- `number` _str_ - Phone number to send message to.
+- `message_body` _str_ - Content of the SMS message.
+
+<a id="sms_texter.construct_dif_msg"></a>
+
+#### construct\_dif\_msg
+
+```python
+def construct_dif_msg(old_status: Status, new_status: Status) -> str
+```
+
+Create a formatted message showing changes between two course statuses.
+
+**Arguments**:
+
+- `old_status` _Status_ - Previous course status.
+- `new_status` _Status_ - Current course status.
+  
+
+**Returns**:
+
+- `str` - Formatted message highlighting status differences.
+
+<a id="sms_texter.create_messages"></a>
+
+#### create\_messages
+
+```python
+def create_messages(
+    status_changes: list[tuple[str, Course, Status | None, Status | None]]
+) -> list[str]
+```
+
+Generate SMS messages for a list of course status changes.
+
+**Arguments**:
+
+- `status_changes` - List of tuples containing (action, course, old_status, new_status).
+  
+
+**Returns**:
+
+- `list[str]` - List of formatted SMS messages ready to send.
+

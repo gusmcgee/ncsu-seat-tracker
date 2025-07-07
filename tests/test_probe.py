@@ -10,6 +10,6 @@ def course():
 
 
 def test_probe_courses_nonexistent_course(course):
-    """Test that Probe returns a course that evaluates to False for nonexistent courses"""
+    """Test that Probe returns a course that evaluates to False for nonexistent courses."""
     with Probe([course]) as p:
         assert not bool(p.probe_courses()[0])

@@ -1,5 +1,4 @@
-"""
-Course management module for NC State seat tracker.
+"""Course management module for NC State seat tracker.
 
 Provides the Course class and functions to create Course instances from JSON data.
 """
@@ -9,25 +8,25 @@ from typing import Self
 
 
 class Course:
-    """
-    Represents an NC State course with identifying information.
+    """Represents an NC State course with identifying information.
 
     Attributes:
         subject_code (str): The department or subject code (e.g., "CSC").
         number (str): The course number (e.g., "316").
         section (str): The section identifier (e.g., "001").
         term (str): The academic term identifier (e.g., "2025 Fall Term").
+
     """
 
     def __init__(self, subject_code: str, number: str, section: str, term: str):
-        """
-        Initialize a Course instance with identifying information.
+        """Initialize a Course instance with identifying information.
 
         Args:
             subject_code (str): The department or subject code (e.g., "CSC").
             number (str): The course number (e.g., "316").
             section (str): The section identifier (e.g., "001").
             term (str): The academic term identifier (e.g., "2025 Fall Term").
+
         """
         self.subject_code = subject_code
         self.number = number
@@ -35,24 +34,24 @@ class Course:
         self.term = term
 
     def __str__(self):
-        """
-        Return a string representation of the course.
+        """Return a string representation of the course.
 
         Returns:
             str: A formatted string with subject code, course number, section, and term
                  (e.g., "CSC 316-001, 2025 Fall Term").
+
         """
         return f"{self.subject_code} {self.number}-{self.section}, {self.term}"
 
     def __eq__(self, other: Self) -> bool:
-        """
-        Checks for equality between this Course object and another.
+        """Checks for equality between this Course object and another.
 
         Args:
             other (Course): The other course to compare.
 
         Returns:
             bool: True if subject_code, number, section and term are equal. Otherwise False.
+
         """
         return all(
             [
@@ -64,8 +63,7 @@ class Course:
         )
 
     def __bool__(self):
-        """
-        Return the boolean value of the Course object.
+        """Return the boolean value of the Course object.
 
         A Course is considered "truthy" if it has non-empty values for
         subject_code, number, and section. The term is not checked as
@@ -74,6 +72,7 @@ class Course:
         Returns:
             bool: True if subject_code, number, and section are all non-empty,
                   False otherwise.
+
         """
         return all(
             [
@@ -84,8 +83,7 @@ class Course:
         )
 
     def generate_dict(self):
-        """
-        Generate a dictionary representation of the Course object.
+        """Generate a dictionary representation of the Course object.
 
         Returns:
             dict: A dictionary containing the course information with keys:
@@ -93,6 +91,7 @@ class Course:
                 - "number": The course number
                 - "section": The section identifier
                 - "term": The academic term
+
         """
         return {
             "subjectCode": self.subject_code,
@@ -103,8 +102,7 @@ class Course:
 
 
 def course_dict_decoder(course_dict) -> Course:
-    """
-    Create a Course object from a dictionary representation.
+    """Create a Course object from a dictionary representation.
 
     Args:
         course_dict (dict): A dictionary containing course information with keys:
@@ -115,6 +113,7 @@ def course_dict_decoder(course_dict) -> Course:
 
     Returns:
         Course: A Course object created from the dictionary data.
+
     """
     return Course(
         course_dict["subjectCode"],
@@ -125,8 +124,7 @@ def course_dict_decoder(course_dict) -> Course:
 
 
 def create_course_list(course_list_json_path: str) -> list[Course]:
-    """
-    Create a list of Course objects from a JSON file using course_dict_decoder.
+    """Create a list of Course objects from a JSON file using course_dict_decoder.
 
     Args:
         course_list_json_path (str): Path to the JSON file containing course data.
@@ -138,6 +136,7 @@ def create_course_list(course_list_json_path: str) -> list[Course]:
 
     Raises:
         json.JSONDecodeError: If the file is empty or contains invalid JSON.
+
     """
     courses = []
     with open(course_list_json_path) as f:

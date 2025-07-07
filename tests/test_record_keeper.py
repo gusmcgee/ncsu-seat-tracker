@@ -25,7 +25,6 @@ def record_keeper_instance(test_file_path):
 
 def test_record_keeper_saves_to_file(record_keeper_instance, test_file_path):
     """Test that the record keeper properly saves status data to its file."""
-
     # Call check_and_save_statuses to trigger saving
     status_changes = record_keeper_instance.check_and_save_statuses()
 
@@ -67,7 +66,6 @@ def test_record_keeper_saves_to_file(record_keeper_instance, test_file_path):
 
 def test_record_keeper_add_course(record_keeper_instance):
     """Test that the record keeper properly displays status change for new course."""
-
     status_changes = record_keeper_instance.check_and_save_statuses()
 
     assert len(status_changes) == 1
