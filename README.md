@@ -7,6 +7,17 @@ A scheduler will automatically run the course checker every 5 minutes and send m
 
 **Supported:** Ubuntu-based Linux and macOS. Windows is untested (the dependencies installed by running install-dependencies.sh will have to be installed manually).
 
+## Technical Overview
+
+Python 3.10+ backend with Selenium WebDriver, Node.js scheduling (node-cron), PM2 process management, Twilio SMS API, and JSON-based record keeping.
+
+**Key Features**:
+- Automated web scraping of NC State's course catalog
+- Real-time SMS notifications via Twilio when seat availability changes
+- Decorator-based retry logic for robust error handling and network failures
+- Deployment with PM2 for 24/7 background monitoring
+- Comprehensive logging for application and error tracking
+
 ## Requirements
 - Python 3.10+
 - Node.js 14+
